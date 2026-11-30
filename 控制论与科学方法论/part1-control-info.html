@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>控制论与科学方法论 · 一、二章精读</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="./index.html">
+        <span class="brand-dot"></span>
+        <span>控制论与科学方法论 · 金观涛 / 华国凡</span>
+      </a>
+      <div class="nav-links">
+        <a href="./index.html">总览</a>
+        <a href="./concepts.html">反馈实验室</a>
+        <a class="active" href="./part1-control-info.html">一二·控制信息</a>
+        <a href="./part2-system-catastrophe.html">三四·系统突变</a>
+        <a href="./notes.html">黑箱与术语</a>
+        <a href="../index.html">← 书架</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">PAGE 03 · CHAPTERS 1–2 & APPENDIX · CONTROL, FEEDBACK & INFORMATION</div>
+      <h1>第一章 &amp; 第二章：控制、反馈与信息组织</h1>
+      <p class="lead">
+        前两章搭建了整本书最核心的概念工具箱：如何用「可能性空间」统一定义控制与信息，负反馈为何能指数级放大控制能力，以及为什么信息滤波是维系一切人类组织（包括国家与官僚系统）的生命线。
+      </p>
+    </header>
+
+    <h2>第一章 · 控制与反馈（1.1–1.9）</h2>
+    <div class="arg-block">
+      <span class="mono-label">CH.1 · FOUR MODES OF CONTROL</span>
+      <h3><span class="sec-tag">1.1–1.6</span> 控制能力的四级跃迁</h3>
+      <ul class="clean-list">
+        <li><strong>随机控制（1.4）：</strong>瞎猫碰死耗子式的尝试（如盲目试错、生物基因随机突变），只能依靠极低的概率碰中目标。</li>
+        <li><strong>有记忆的控制（1.5）：</strong>把已经失败的选项从可能性空间里划掉，不再重犯同样的错误——历史经验与判例积累正是记忆控制。</li>
+        <li><strong>共轭控制（1.6）：</strong>把人类无法直接操作的对象通过映射转换到可控领域（例如曹冲称象、货币交易、用数学模型预测火箭轨道），处理完再映射回现实，极大突破人的生理极限。</li>
+        <li><strong>负反馈调节（1.7–1.8）：</strong>不断测量「目标值与现实输出之间的偏差」，把偏差反向输入控制器来抵消误差——<strong>负反馈让控制能力获得了自我纠偏的魔法</strong>，无需事先算清所有外部干扰即可锁死目标。</li>
+      </ul>
+    </div>
+
+    <div class="arg-block">
+      <span class="mono-label">CH.1 · POSITIVE FEEDBACK</span>
+      <h3><span class="sec-tag">1.9</span> 正反馈与恶性循环</h3>
+      <div class="arg-step">
+        <strong>机制：</strong>系统输出非但没有抑制偏差，反而进一步放大偏差（“滚雪球”）。正反馈既可以带来雪崩式崩溃（银行挤兑、政治恐慌、舆论极化、生态荒漠化），也可以在受控条件下成为发展的引擎（复利增长、学习飞轮）。政治治理的核心艺术之一，就是<strong>及时切断恶性正反馈，建立灵敏的负反馈纠错通道</strong>。
+      </div>
+    </div>
+
+    <h2>第二章 · 信息、思维与组织（2.1–2.8）</h2>
+    <div class="arg-block">
+      <span class="mono-label">CH.2 · WHAT IS KNOWING?</span>
+      <h3><span class="sec-tag">2.1–2.5</span> 什么是“知道”？信道容量与滤波</h3>
+      <div class="arg-step">
+        <strong>信息 = 可能性空间的缩小（2.1–2.3）：</strong>信息既不是物质也不是能量，但它必须依附于物质载体传递。“知道”的本质是外界输入的信息把你头脑中的不确定性压缩掉了。
+      </div>
+      <div class="arg-step">
+        <strong>信道容量与滤波（2.4–2.5）：</strong>任何组织层级和传播渠道都有<strong>信道容量上限</strong>。如果基层上报的信息量爆炸，或者中途混入大量迎合上意、报喜不报忧的“噪声”，高层就必须靠<strong>滤波（去伪存真）</strong>提取有效信号——一旦滤波机制失效（过滤掉真话、放大假话），整个组织就会陷入决策失明。
+      </div>
+      <div class="arg-step">
+        <strong>信息与组织（2.7–2.8）：</strong>思维是大脑对储存信息进行加工、重组以缩小决策空间的过程；而人类社会的一切“组织”，本质上都是靠<strong>信息流与反馈回路</strong>把松散个体粘合起来的抗熵增结构。
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>附录经典谜题 · 12 个乒乓球称重问题：</strong>有 12 个外形相同的乒乓球，其中 1 个次品不知偏轻还是偏重，仅用无砝码天平称 3 次如何找出它？<br>
+      <strong>信息论解法：</strong>12 个球各可能偏轻或偏重，初始可能性空间为 <code>24</code>。天平每次称量有左重、平衡、右重 3 种结果，3 次最多提供 <code>3³ = 27</code> 种区分能力（信息量刚好覆盖 24！）。因此<strong>每次称量必须把剩余可能性空间尽量均分成 3 份</strong>（第一称 4 对 4，余 4 个），才能确保每次称重都压榨出最大信息量——这就是科学方法论中“最优实验设计”的精髓。
+    </div>
+
+    <details class="self-test">
+      <summary>CH.1–2 SELF-TEST · 为什么说“信息失真”比“权力不够大”更容易导致大型政治组织失灵？</summary>
+      <div class="answer">
+        参考思路：控制能力不仅取决于执行力，更取决于<strong>负反馈回路的真实性与及时性</strong>。如果权力极大但缺乏独立的纠错信道（滤波失灵），决策者收到的全是经过层层美化的噪声，再强大的控制力也只会在错误方向上制造巨大的正反馈灾难。
+      </div>
+    </details>
+
+    <footer class="site-footer">
+      <span>上一页：<a href="./concepts.html">← 反馈振荡模拟器</a></span>
+      <span>下一页：<a href="./part2-system-catastrophe.html">三、四章精读：超稳定系统与突变模型 →</a></span>
+    </footer>
+  </main>
+</body>
+</html>

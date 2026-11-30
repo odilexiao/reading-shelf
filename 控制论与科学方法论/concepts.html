@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>控制论与科学方法论 · 反馈实验室</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="./index.html">
+        <span class="brand-dot"></span>
+        <span>控制论与科学方法论 · 金观涛 / 华国凡</span>
+      </a>
+      <div class="nav-links">
+        <a href="./index.html">总览</a>
+        <a class="active" href="./concepts.html">反馈实验室</a>
+        <a href="./part1-control-info.html">一二·控制信息</a>
+        <a href="./part2-system-catastrophe.html">三四·系统突变</a>
+        <a href="./notes.html">黑箱与术语</a>
+        <a href="../index.html">← 书架</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">PAGE 02 · NEGATIVE FEEDBACK, TIME DELAY & OSCILLATION LAB</div>
+      <h1>核心概念与「负反馈/振荡」实时模拟器</h1>
+      <p class="lead">
+        全书最震撼的方法论洞见之一（Ch.1 &amp; Ch.3.6 &amp; Ch.5.6）：<strong>负反馈本是用来维持稳定的，但如果信息传递存在「滞后（延迟）」且调节力度过猛（增益过高），负反馈就会异化为剧烈的周期性振荡甚至系统崩溃！</strong>——这在宏观经济调控、公共政策“一管就死、一放就乱”中随处可见。
+      </p>
+    </header>
+
+    <section id="lab">
+      <h2>INTERACTIVE LAB · 负反馈调节与“信息滞后振荡”模拟器</h2>
+      <p>
+        设系统期望目标值为 <strong>50</strong>，在第 5 步突然遭受一次外部冲击（跳升至 85）。点击预设模式或拖动<strong>调节力度（反馈增益）</strong>与<strong>信息滞后步长（官僚/信道延迟）</strong>，实时观察系统轨迹：
+      </p>
+
+      <div class="lab-panel">
+        <span class="mono-label">SIMULATION · 观察“稳定收敛”如何变成“一管就死、一放就乱”</span>
+        <h3>反馈增益 × 信息滞后 动态轨迹</h3>
+
+        <div class="preset-row" id="presetRow">
+          <button class="preset-btn active" type="button" data-g="45" data-d="1">理想负反馈（稳态收敛）</button>
+          <button class="preset-btn" type="button" data-g="75" data-d="3">信息滞后 + 猛药（周期振荡）</button>
+          <button class="preset-btn" type="button" data-g="95" data-d="4">反馈过度（发散失控）</button>
+          <button class="preset-btn" type="button" data-g="10" data-d="1">调节乏力（长期偏离）</button>
+        </div>
+
+        <div class="lab-controls">
+          <div class="control-group">
+            <label for="slGain"><span>反馈调节力度（增益 Gain）</span><span id="vGain">0.45</span></label>
+            <input id="slGain" type="range" min="5" max="100" value="45">
+          </div>
+          <div class="control-group">
+            <label for="slDelay"><span>信息传递滞后（步长 Delay）</span><span id="vDelay">1 步</span></label>
+            <input id="slDelay" type="range" min="1" max="5" value="1">
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <svg id="simChart" viewBox="0 0 700 220" role="img" aria-label="负反馈系统响应曲线">
+            <!-- 目标虚线 y=110 (对应值 50) -->
+            <line x1="40" y1="110" x2="680" y2="110" stroke="#7a7f87" stroke-width="1.4" stroke-dasharray="6,4"/>
+            <text x="44" y="102" font-family="monospace" font-size="11" fill="#7a7f87">目标稳态 = 50</text>
+            <!-- 坐标轴 -->
+            <line x1="40" y1="20" x2="40" y2="200" stroke="#1b1c1e" stroke-width="1.5"/>
+            <line x1="40" y1="200" x2="680" y2="200" stroke="#1b1c1e" stroke-width="1.5"/>
+            <!-- 动态折线 -->
+            <polyline id="simLine" fill="none" stroke="#2d6a4f" stroke-width="2.6" points=""/>
+          </svg>
+        </div>
+
+        <div class="lab-summary" id="simVerdict">计算中...</div>
+      </div>
+    </section>
+
+    <section id="key-concepts">
+      <h2>三大基石概念速览</h2>
+      <div class="grid-3">
+        <div class="card">
+          <span class="mono-label">CH.1 · POSSIBILITY SPACE</span>
+          <h3>可能性空间</h3>
+          <p>事物发展变化中所有可能状态的集合。人通过控制把庞大的可能性空间压缩到目标子集；<strong>控制能力 = 压缩可能性空间的能力</strong>。</p>
+        </div>
+        <div class="card">
+          <span class="mono-label">CH.1 · CONJUGATE CONTROL</span>
+          <h3>共轭控制</h3>
+          <p>当直接控制受限时，先通过变换（如借工具、建制度、做数学映射）把难题转入可控空间处理，再逆变换回原空间（如杠杆、曹冲称象、法治代理）。</p>
+        </div>
+        <div class="card">
+          <span class="mono-label">CH.2 · INFORMATION</span>
+          <h3>信息与滤波</h3>
+          <p>信息不是物质也不是能量，而是<strong>可能性空间缩小的程度</strong>。任何信道都有容量上限与噪声，必须靠「滤波」去伪存真。</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>上一页：<a href="./index.html">← 总览</a></span>
+      <span>下一页：<a href="./part1-control-info.html">一、二章精读：控制与信息 →</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const slGain = document.getElementById('slGain');
+      const slDelay = document.getElementById('slDelay');
+      const vGain = document.getElementById('vGain');
+      const vDelay = document.getElementById('vDelay');
+      const simLine = document.getElementById('simLine');
+      const simVerdict = document.getElementById('simVerdict');
+      const presetBtns = document.querySelectorAll('#presetRow .preset-btn');
+
+      function runSim() {
+        const gain = Number(slGain.value) / 100;
+        const delay = Number(slDelay.value);
+        vGain.textContent = gain.toFixed(2);
+        vDelay.textContent = `${delay} 步`;
+
+        const steps = 40;
+        const target = 50;
+        const history = [];
+        let val = 50;
+
+        for (let t = 0; t < steps; t += 1) {
+          if (t === 5) val += 35; // 外部冲击
+          history.push(val);
+          const observed = t >= delay ? history[t - delay] : 50;
+          const error = target - observed;
+          val = val + gain * error;
+          val = Math.max(0, Math.min(100, val));
+        }
+
+        const pts = history.map((v, i) => {
+          const x = 40 + (i / (steps - 1)) * 635;
+          const y = 200 - (v / 100) * 180;
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(' ');
+        simLine.setAttribute('points', pts);
+
+        // 判断末段振幅
+        const tail = history.slice(-12);
+        const span = Math.max(...tail) - Math.min(...tail);
+        const lastErr = Math.abs(history[steps - 1] - target);
+
+        if (span > 35) {
+          simLine.setAttribute('stroke', '#a63a2b');
+          simVerdict.innerHTML = '<strong>系统诊断：反馈过度与剧烈振荡（失控）！</strong>信息传递严重滞后时还猛踩油门/急刹车，等纠偏信号到达时局势早已反转——政策“一管就死、一放就乱”正是典型的滞后振荡。';
+        } else if (span > 8) {
+          simLine.setAttribute('stroke', '#b4651d');
+          simVerdict.innerHTML = '<strong>系统诊断：周期性阻尼/持续振荡。</strong>滞后导致矫枉过正，系统在目标值上下反复摇摆，耗费大量社会调节成本。';
+        } else if (lastErr > 6) {
+          simLine.setAttribute('stroke', '#4e5259');
+          simVerdict.innerHTML = '<strong>系统诊断：调节乏力（响应迟钝）。</strong>反馈增益过小，面对外部冲击后长时间无法回到稳态。';
+        } else {
+          simLine.setAttribute('stroke', '#2d6a4f');
+          simVerdict.innerHTML = '<strong>系统诊断：良性负反馈（迅速收敛至稳态）。</strong>信息反馈及时且调节力度适中，系统在承受冲击后平滑恢复稳定。';
+        }
+      }
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          presetBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          slGain.value = btn.dataset.g;
+          slDelay.value = btn.dataset.d;
+          runSim();
+        });
+      });
+
+      [slGain, slDelay].forEach((el) => {
+        el.addEventListener('input', () => {
+          presetBtns.forEach((b) => b.classList.remove('active'));
+          runSim();
+        });
+      });
+
+      runSim();
+    })();
+  </script>
+</body>
+</html>
