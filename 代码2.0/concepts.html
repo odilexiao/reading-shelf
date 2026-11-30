@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>代码 2.0 · 四模态规制与交互实验室</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="./index.html">
+        <span class="brand-dot"></span>
+        <span>代码 2.0 · Code Version 2.0</span>
+      </a>
+      <div class="nav-links">
+        <a href="./index.html">总览</a>
+        <a class="active" href="./concepts.html">四模态实验</a>
+        <a href="./part1-code.html">上·代码规制</a>
+        <a href="./part2-ambiguities.html">中·模糊性</a>
+        <a href="./part3-sovereignty.html">下·主权回应</a>
+        <a href="./notes.html">交锋与术语</a>
+        <a href="../index.html">← 书架</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">PAGE 02 · THE PATHETIC DOT & FOUR MODALITIES OF REGULATION (CH.7)</div>
+      <h1>四模态规制理论与交互实验室</h1>
+      <p class="lead">
+        全网高质量读书笔记一致指出：只记住“代码即法律”远远不够，第 7 章提出的<strong>「可怜的小点（The Pathetic Dot）」与四模态规制框架</strong>，才是莱斯格留给法学、公共政策与技术治理最锋利的分析工具。
+      </p>
+    </header>
+
+    <section id="pathetic-dot">
+      <h2>CONCEPT 01 · 可怜的小点与四种规制力量（Ch.7）</h2>
+      <p>
+        处于模型正中央的那个黑点，被莱斯格戏称为<strong>「可怜的小点」</strong>——也就是每一个置身于社会与网络中的个体。制约这个小点能做什么、不能做什么的，从来不只是国家法律，而是四种相互交织、彼此替代或放大的力量：
+      </p>
+
+      <div class="figure-box">
+        <svg viewBox="0 0 740 300" role="img" aria-label="可怜的小点与四模态规制图示">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1b1c1e"/>
+            </marker>
+            <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d6f72"/>
+            </marker>
+          </defs>
+
+          <!-- 四个力节点 -->
+          <rect x="280" y="14" width="180" height="58" fill="#ffffff" stroke="#1b1c1e" stroke-width="2"/>
+          <text x="370" y="38" text-anchor="middle" font-family="serif" font-size="16" font-weight="700" fill="#1b1c1e">法律 · LAW</text>
+          <text x="370" y="58" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#4e5259">事后惩罚 / 国家强制力</text>
+
+          <rect x="280" y="226" width="180" height="58" fill="#ffffff" stroke="#1d6f72" stroke-width="2.5"/>
+          <text x="370" y="250" text-anchor="middle" font-family="serif" font-size="16" font-weight="700" fill="#1d6f72">架构 · ARCHITECTURE</text>
+          <text x="370" y="270" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#1d6f72">事前硬约束 / 网络空间即代码</text>
+
+          <rect x="24" y="120" width="176" height="58" fill="#ffffff" stroke="#1b1c1e" stroke-width="2"/>
+          <text x="112" y="144" text-anchor="middle" font-family="serif" font-size="16" font-weight="700" fill="#1b1c1e">规范 · NORMS</text>
+          <text x="112" y="164" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#4e5259">道德舆论 / 社群排斥</text>
+
+          <rect x="540" y="120" width="176" height="58" fill="#ffffff" stroke="#1b1c1e" stroke-width="2"/>
+          <text x="628" y="144" text-anchor="middle" font-family="serif" font-size="16" font-weight="700" fill="#1b1c1e">市场 · MARKET</text>
+          <text x="628" y="164" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#4e5259">价格成本 / 商业供需</text>
+
+          <!-- 中心：可怜的小点 -->
+          <circle cx="370" cy="149" r="24" fill="#1d6f72" stroke="#1b1c1e" stroke-width="2"/>
+          <text x="370" y="153" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#ffffff">个体</text>
+          <text x="370" y="191" text-anchor="middle" font-family="monospace" font-size="11" fill="#4e5259">The Pathetic Dot</text>
+
+          <!-- 指向中心的直接规制箭头 -->
+          <line x1="370" y1="72" x2="370" y2="120" stroke="#1b1c1e" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="370" y1="226" x2="370" y2="198" stroke="#1d6f72" stroke-width="2.5" marker-end="url(#arr-teal)"/>
+          <line x1="200" y1="149" x2="341" y2="149" stroke="#1b1c1e" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="540" y1="149" x2="399" y2="149" stroke="#1b1c1e" stroke-width="2" marker-end="url(#arr)"/>
+
+          <!-- 虚线：间接规制（法律修改代码/市场/规范） -->
+          <path d="M 460 44 Q 655 56 635 116" fill="none" stroke="#7a7f87" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+          <path d="M 280 44 Q 85 56 105 116" fill="none" stroke="#7a7f87" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+          <path d="M 558 178 Q 525 245 464 252" fill="none" stroke="#1d6f72" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arr-teal)"/>
+          <text x="612" y="232" font-family="sans-serif" font-size="11" fill="#1d6f72">商业资本塑造代码</text>
+          <text x="155" y="64" font-family="sans-serif" font-size="11" fill="#7a7f87">间接规制</text>
+        </svg>
+        <div class="figure-caption">FIG. 01 · 重绘自《代码 2.0》第 7 章：四种模态既「直接」作用于个体，也彼此「间接」作用（例如政府通过立法强制企业修改代码架构，或商业利益驱动平台改写默认设置）。</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>规制模态</th>
+              <th>作用时机</th>
+              <th>执行机制</th>
+              <th>经典例证（以“控烟”与“版权”为例）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>法律 (Law)</strong></td>
+              <td>事后 (Ex post)</td>
+              <td>罚款、禁令、监禁</td>
+              <td>禁止向未成年人售烟；《著作权法》起诉盗版者。</td>
+            </tr>
+            <tr>
+              <td><strong>规范 (Norms)</strong></td>
+              <td>事后 / 即时</td>
+              <td>社群白眼、声誉贬损</td>
+              <td>在密闭电梯抽烟遭人嫌弃；开源社区鄙视抄袭代码。</td>
+            </tr>
+            <tr>
+              <td><strong>市场 (Market)</strong></td>
+              <td>事前 / 持续</td>
+              <td>价格门槛、商业模式</td>
+              <td>对香烟征重税提高售价；流媒体用低价订阅替代买断。</td>
+            </tr>
+            <tr class="matrix-highlight">
+              <td><strong>架构 / 代码 (Code)</strong></td>
+              <td><strong>事前 (Ex ante)</strong></td>
+              <td><strong>物理/技术上直接令行为不可能</strong></td>
+              <td>无烟雾滤嘴或烟感报警器；<strong>DRM 加密直接锁死复制按钮</strong>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="indirect">
+      <h2>CONCEPT 02 · 为什么“代码规制”最危险也最隐蔽？</h2>
+      <div class="grid-2">
+        <div class="card">
+          <span class="mono-label">DIRECT VS. INDIRECT</span>
+          <h3>事前自我执行（Self-Executing）</h3>
+          <p>
+            法律允许你“先违反、再由法官裁量是否有正当理由”（比如版权法里的「合理使用」或刑法里的紧急避险）。但代码是<strong>事前硬锁死</strong>的——如果电子书 DRM 代码禁止复制超过 10 个字，即使你是合法的学术引用，机器也绝不会通融。
+          </p>
+        </div>
+        <div class="card">
+          <span class="mono-label">ACCOUNTABILITY GAP</span>
+          <h3>透明性与政治问责的流失</h3>
+          <p>
+            当政府直接立法禁言时，公众知道是谁干的，可以游行、投票、起诉违宪；但当政府通过<strong>间接规制</strong>施压科技公司悄悄修改算法、过滤词库或默认协议时，规制变得像“自然规律”一样看不见，公众连抗议的对象都找不到。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="lab">
+      <h2>INTERACTIVE LAB · 四模态规制权重实验室</h2>
+      <p>
+        选择一个现实治理场景，拖动 4 个模态的强度滑块，观察<strong>「总控制力」</strong>、<strong>「事前刚性（容错空间）」</strong>与<strong>「民主透明/可抗辩性」</strong>如何随组合方式剧烈变化：
+      </p>
+
+      <div class="lab-panel">
+        <span class="mono-label">SIMULATION · 莱斯格四模态诊断仪</span>
+        <h3>不同治理组合的制度效应对比</h3>
+
+        <div class="preset-row" id="presetRow">
+          <button class="preset-btn active" type="button" data-l="45" data-n="25" data-m="70" data-c="90">数字版权 DRM 锁死</button>
+          <button class="preset-btn" type="button" data-l="80" data-n="60" data-m="35" data-c="25">传统法治主导</button>
+          <button class="preset-btn" type="button" data-l="25" data-n="20" data-m="90" data-c="95">平台算法黑箱 / 隐私收割</button>
+          <button class="preset-btn" type="button" data-l="70" data-n="65" data-m="55" data-c="55">莱斯格均衡宪政治理</button>
+        </div>
+
+        <div class="lab-controls">
+          <div class="control-group">
+            <label for="slLaw"><span>法律（公开立法与司法救济）</span><span id="vLaw">45</span></label>
+            <input id="slLaw" type="range" min="0" max="100" value="45">
+          </div>
+          <div class="control-group">
+            <label for="slNorm"><span>规范（社群伦理与公众监督）</span><span id="vNorm">25</span></label>
+            <input id="slNorm" type="range" min="0" max="100" value="25">
+          </div>
+          <div class="control-group">
+            <label for="slMkt"><span>市场（价格与商业激励）</span><span id="vMkt">70</span></label>
+            <input id="slMkt" type="range" min="0" max="100" value="70">
+          </div>
+          <div class="control-group">
+            <label for="slCode"><span>代码架构（技术事前硬控制）</span><span id="vCode">90</span></label>
+            <input id="slCode" type="range" min="0" max="100" value="90">
+          </div>
+        </div>
+
+        <div class="lab-bars">
+          <div class="bar-row">
+            <span>综合规制强度</span>
+            <div class="bar-track"><div class="bar-fill" id="bTotal"></div></div>
+            <span id="nTotal">0%</span>
+          </div>
+          <div class="bar-row">
+            <span>事前刚性（无弹性）</span>
+            <div class="bar-track"><div class="bar-fill warn" id="bRigid"></div></div>
+            <span id="nRigid">0%</span>
+          </div>
+          <div class="bar-row">
+            <span>透明与可抗辩性</span>
+            <div class="bar-track"><div class="bar-fill" id="bTrans"></div></div>
+            <span id="nTrans">0%</span>
+          </div>
+        </div>
+
+        <div class="lab-summary">
+          <div class="lab-metrics">
+            <span>主导力量：<strong id="mDominant">-</strong></span>
+            <span>治理风险等级：<strong id="mRisk">-</strong></span>
+          </div>
+          <div id="labDiag">诊断生成中...</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>上一页：<a href="./index.html">← 总览</a></span>
+      <span>下一页：<a href="./part1-code.html">上编：可规制性与代码规制 →</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const sliders = {
+        l: document.getElementById('slLaw'),
+        n: document.getElementById('slNorm'),
+        m: document.getElementById('slMkt'),
+        c: document.getElementById('slCode')
+      };
+      const vals = {
+        l: document.getElementById('vLaw'),
+        n: document.getElementById('vNorm'),
+        m: document.getElementById('vMkt'),
+        c: document.getElementById('vCode')
+      };
+      const presetBtns = document.querySelectorAll('#presetRow .preset-btn');
+
+      const bTotal = document.getElementById('bTotal');
+      const bRigid = document.getElementById('bRigid');
+      const bTrans = document.getElementById('bTrans');
+      const nTotal = document.getElementById('nTotal');
+      const nRigid = document.getElementById('nRigid');
+      const nTrans = document.getElementById('nTrans');
+      const mDominant = document.getElementById('mDominant');
+      const mRisk = document.getElementById('mRisk');
+      const labDiag = document.getElementById('labDiag');
+
+      function update() {
+        const l = Number(sliders.l.value);
+        const n = Number(sliders.n.value);
+        const m = Number(sliders.m.value);
+        const c = Number(sliders.c.value);
+
+        vals.l.textContent = l;
+        vals.n.textContent = n;
+        vals.m.textContent = m;
+        vals.c.textContent = c;
+
+        // 综合规制强度（代码与法律权重更高）
+        const total = Math.round(Math.min(100, (l * 0.28 + n * 0.17 + m * 0.22 + c * 0.38)));
+        // 事前刚性主要由代码架构与市场壁垒驱动
+        const rigid = Math.round(Math.min(100, c * 0.78 + m * 0.22));
+        // 透明与可抗辩性：公开法律与社群规范提升透明度，过度依赖闭源代码则压低透明性
+        const trans = Math.round(Math.max(8, Math.min(100, 40 + l * 0.42 + n * 0.35 - c * 0.38 - m * 0.12)));
+
+        bTotal.style.width = `${total}%`;
+        bRigid.style.width = `${rigid}%`;
+        bTrans.style.width = `${trans}%`;
+        nTotal.textContent = `${total}%`;
+        nRigid.textContent = `${rigid}%`;
+        nTrans.textContent = `${trans}%`;
+
+        const pairs = [
+          ['法律 (Law)', l],
+          ['规范 (Norms)', n],
+          ['市场 (Market)', m],
+          ['代码架构 (Code)', c]
+        ].sort((a, b) => b[1] - a[1]);
+        mDominant.textContent = pairs[0][0];
+
+        if (c >= 75 && trans < 45) {
+          mRisk.textContent = '高风险（隐蔽代码专制）';
+          labDiag.innerHTML = '<strong>莱斯格警告：</strong>当前体系高度依赖<strong>事前硬代码 + 商业逻辑</strong>，但缺乏公开法律与社群问责制衡。用户就像被锁进无形的“数字牢笼”，连传统法律赋予的合理使用与抗辩空间都被默认设置吞噬。';
+        } else if (l >= 70 && c < 40) {
+          mRisk.textContent = '中等（执行滞后）';
+          labDiag.innerHTML = '<strong>传统法治模式：</strong>透明度和程序救济较好，但在高并发的网络空间里，仅靠事后诉讼与惩罚往往追不上技术扩散速度，需要辅以适度透明的架构设计与行业规范。';
+        } else if (trans >= 60 && rigid <= 65 && total >= 50) {
+          mRisk.textContent = '低风险（均衡宪政治理）';
+          labDiag.innerHTML = '<strong>理想平衡区：</strong>四种模态彼此制约——代码架构保持开放与可审计，法律守住宪政底线与救济渠道，市场与社群规范补充弹性，避免单一力量垄断规则制定权。';
+        } else {
+          mRisk.textContent = '动态博弈中';
+          labDiag.innerHTML = '<strong>观察提示：</strong>试着把「代码架构」拉到 90 以上同时拉低「法律」，观察「事前刚性」如何飙升而「透明与可抗辩性」骤降——这正是《代码 2.0》全书最核心的忧虑。';
+        }
+      }
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          presetBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          sliders.l.value = btn.dataset.l;
+          sliders.n.value = btn.dataset.n;
+          sliders.m.value = btn.dataset.m;
+          sliders.c.value = btn.dataset.c;
+          update();
+        });
+      });
+
+      Object.values(sliders).forEach((el) => {
+        el.addEventListener('input', () => {
+          presetBtns.forEach((b) => b.classList.remove('active'));
+          update();
+        });
+      });
+
+      update();
+    })();
+  </script>
+</body>
+</html>
