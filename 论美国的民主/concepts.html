@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>论美国的民主 · 核心概念与民主推演仪</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="./index.html">
+        <span class="brand-dot"></span>
+        <span>论美国的民主 · 托克维尔</span>
+      </a>
+      <div class="nav-links">
+        <a href="./index.html">总览</a>
+        <a class="active" href="./concepts.html">民主推演仪</a>
+        <a href="./vol1-institutions.html">上卷·制度</a>
+        <a href="./vol2-mores.html">下卷·民情</a>
+        <a href="./notes.html">回响与术语</a>
+        <a href="../index.html">← 书架</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">PAGE 02 · CORE DISTINCTIONS & DEMOCRATIC STABILITY SIMULATOR</div>
+      <h1>核心概念与「民主命运推演仪」</h1>
+      <p class="lead">
+        托克维尔最令人拍案叫绝的不是口号，而是三组极具穿透力的精细区分：<strong>政治集权 vs. 行政分权</strong>、<strong>多数人的暴政 vs. 温和专制</strong>、以及<strong>个人主义 vs. 利己主义</strong>。
+      </p>
+    </header>
+
+    <section id="distinctions">
+      <h2>CONCEPT 01 · 三组核心概念辨析</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>核心概念组</th>
+              <th>托克维尔的精准区分</th>
+              <th>政治后果</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>政治集权 vs. 行政分权</strong><br>（上卷 1.5）</td>
+              <td><strong>政治集权</strong>指国防、外交、国家大法统一决策；<strong>行政分权</strong>指修路、办学、治安、地方税收由乡镇与各州自主料理。</td>
+              <td class="matrix-highlight">美国强在「政治集权 + 行政分权」；若叠加<strong>行政集权</strong>，官僚就会把公民驯化成只会等指令的巨婴。</td>
+            </tr>
+            <tr>
+              <td><strong>多数人的暴政 vs. 温和专制</strong><br>（上 2.7 / 下 4.6）</td>
+              <td><strong>多数暴政</strong>是多数派用法律与舆论孤立、窒息少数派的独立思想；<strong>温和专制</strong>是庞大的父爱官僚国家包办一切安全与舒适，令公民自愿交出自由。</td>
+              <td class="matrix-highlight">前者是“热暴政”（狂热与压制异见），后者是“冷专制”（舒适、原子化与慢性麻木）。</td>
+            </tr>
+            <tr>
+              <td><strong>个人主义 vs. 利己主义</strong><br>（下卷 2.2）</td>
+              <td><strong>利己主义</strong>是古老的盲目贪婪；<strong>个人主义</strong>是民主时代特有的冷静退缩——公民满足于缩在自己和小家庭的舒适圈里，把公共事务甩给政府。</td>
+              <td class="matrix-highlight">个人主义短期内看似温和无害，长期却会彻底掏空公共美德，为温和专制铺平道路。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="lab">
+      <h2>INTERACTIVE LAB · 托克维尔「民主命运推演仪」</h2>
+      <p>
+        在身份平等的民主社会中，调节四大结构性变量——<strong>乡镇自治活力</strong>、<strong>民间结社密度</strong>、<strong>独立司法与法学家缓冲</strong>、以及<strong>民众对平等/舒适的执念</strong>——看看社会将走向自由共和、多数暴政，还是温和专制：
+      </p>
+
+      <div class="lab-panel">
+        <span class="mono-label">SIMULATION · 推演平等时代的三条政治归宿</span>
+        <h3>民主制度健康度与专制风险评估</h3>
+
+        <div class="preset-row" id="presetRow">
+          <button class="preset-btn active" type="button" data-t="85" data-a="85" data-j="80" data-c="40">1830s 新英格兰自由共和</button>
+          <button class="preset-btn" type="button" data-t="45" data-a="40" data-j="15" data-c="65">纯粹多数决民粹（多数暴政）</button>
+          <button class="preset-btn" type="button" data-t="15" data-a="20" data-j="45" data-c="90">原子化保姆国家（温和专制）</button>
+          <button class="preset-btn" type="button" data-t="20" data-a="25" data-j="30" data-c="75">传统行政高度集权</button>
+        </div>
+
+        <div class="lab-controls">
+          <div class="control-group">
+            <label for="slTown"><span>基层乡镇自治（行政分权）</span><span id="vTown">85</span></label>
+            <input id="slTown" type="range" min="0" max="100" value="85">
+          </div>
+          <div class="control-group">
+            <label for="slAssoc"><span>民间自由结社与公民参与</span><span id="vAssoc">85</span></label>
+            <input id="slAssoc" type="range" min="0" max="100" value="85">
+          </div>
+          <div class="control-group">
+            <label for="slJud"><span>独立司法与法学家精神</span><span id="vJud">80</span></label>
+            <input id="slJud" type="range" min="0" max="100" value="80">
+          </div>
+          <div class="control-group">
+            <label for="slComf"><span>沉溺舒适平等 / 逃避公共事务</span><span id="vComf">40</span></label>
+            <input id="slComf" type="range" min="0" max="100" value="40">
+          </div>
+        </div>
+
+        <div class="lab-bars">
+          <div class="bar-row">
+            <span>自由共和稳健度</span>
+            <div class="bar-track"><div class="bar-fill" id="bRep"></div></div>
+            <span id="nRep">0%</span>
+          </div>
+          <div class="bar-row">
+            <span>多数人暴政风险</span>
+            <div class="bar-track"><div class="bar-fill warn" id="bMaj"></div></div>
+            <span id="nMaj">0%</span>
+          </div>
+          <div class="bar-row">
+            <span>温和专制滑落风险</span>
+            <div class="bar-track"><div class="bar-fill danger" id="bSoft"></div></div>
+            <span id="nSoft">0%</span>
+          </div>
+        </div>
+
+        <div class="lab-summary">
+          <div class="lab-metrics">
+            <span>主导演进趋势：<strong id="mTrend">-</strong></span>
+            <span>民情（Mores）健康度：<strong id="mMores">-</strong></span>
+          </div>
+          <div id="labDiag">推演中...</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>上一页：<a href="./index.html">← 总览</a></span>
+      <span>下一页：<a href="./vol1-institutions.html">上卷精读：制度与多数暴政 →</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const s = {
+        t: document.getElementById('slTown'),
+        a: document.getElementById('slAssoc'),
+        j: document.getElementById('slJud'),
+        c: document.getElementById('slComf')
+      };
+      const v = {
+        t: document.getElementById('vTown'),
+        a: document.getElementById('vAssoc'),
+        j: document.getElementById('vJud'),
+        c: document.getElementById('vComf')
+      };
+      const presetBtns = document.querySelectorAll('#presetRow .preset-btn');
+
+      const bRep = document.getElementById('bRep');
+      const bMaj = document.getElementById('bMaj');
+      const bSoft = document.getElementById('bSoft');
+      const nRep = document.getElementById('nRep');
+      const nMaj = document.getElementById('nMaj');
+      const nSoft = document.getElementById('nSoft');
+      const mTrend = document.getElementById('mTrend');
+      const mMores = document.getElementById('mMores');
+      const labDiag = document.getElementById('labDiag');
+
+      function update() {
+        const t = Number(s.t.value);
+        const a = Number(s.a.value);
+        const j = Number(s.j.value);
+        const c = Number(s.c.value);
+
+        v.t.textContent = t;
+        v.a.textContent = a;
+        v.j.textContent = j;
+        v.c.textContent = c;
+
+        const rep = Math.round(Math.max(5, Math.min(100, t * 0.34 + a * 0.32 + j * 0.30 - c * 0.22 + 12)));
+        const maj = Math.round(Math.max(5, Math.min(100, (100 - j) * 0.62 + (100 - t) * 0.22 + c * 0.16)));
+        const soft = Math.round(Math.max(5, Math.min(100, c * 0.45 + (100 - t) * 0.32 + (100 - a) * 0.28)));
+
+        bRep.style.width = `${rep}%`;
+        bMaj.style.width = `${maj}%`;
+        bSoft.style.width = `${soft}%`;
+        nRep.textContent = `${rep}%`;
+        nMaj.textContent = `${maj}%`;
+        nSoft.textContent = `${soft}%`;
+
+        const mores = Math.round((t + a) / 2);
+        mMores.textContent = mores >= 65 ? '活跃健康' : (mores >= 40 ? '趋于退化' : '严重原子化');
+
+        if (soft >= 68) {
+          mTrend.textContent = '滑向「温和专制」（保姆国家）';
+          labDiag.innerHTML = '<strong>托克维尔警示（下卷 4.6）：</strong>原子化个人沉浸在琐碎物质舒适中，乡镇自治与自由结社双双萎缩。一个温和、细致入微的父爱官僚机器正在接管一切，公民沦为被牧羊人照料的温顺羊群。';
+        } else if (maj >= 65) {
+          mTrend.textContent = '滑向「多数人的暴政」';
+          labDiag.innerHTML = '<strong>托克维尔警示（上卷 2.7）：</strong>缺乏独立司法与法学家精神的刹车，多数派的意志既支配立法又统治舆论，异见者面临无形的社会孤立与思想窒息。';
+        } else if (rep >= 70) {
+          mTrend.textContent = '稳健的「自由民主共和」';
+          labDiag.innerHTML = '<strong>托克维尔理想态：</strong>活跃的乡镇自治、密集的民间结社与独立的司法精神构成三重缓冲，使平等的大潮被驯化为持久的公民自由。';
+        } else {
+          mTrend.textContent = '脆弱平衡（自由与集权拉锯）';
+          labDiag.innerHTML = '<strong>观察提示：</strong>试着把「乡镇自治」与「民间结社」拉低并调高「沉溺舒适」，直观感受下卷最具预言性的“温和专制”如何悄然降临。';
+        }
+      }
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          presetBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          s.t.value = btn.dataset.t;
+          s.a.value = btn.dataset.a;
+          s.j.value = btn.dataset.j;
+          s.c.value = btn.dataset.c;
+          update();
+        });
+      });
+
+      Object.values(s).forEach((el) => {
+        el.addEventListener('input', () => {
+          presetBtns.forEach((b) => b.classList.remove('active'));
+          update();
+        });
+      });
+
+      update();
+    })();
+  </script>
+</body>
+</html>
