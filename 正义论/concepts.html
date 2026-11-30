@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>正义论 · 核心概念与交互实验室</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="./index.html">
+        <span class="brand-dot"></span>
+        <span>正义论 · A Theory of Justice</span>
+      </a>
+      <div class="nav-links">
+        <a href="./index.html">总览</a>
+        <a class="active" href="./concepts.html">核心概念</a>
+        <a href="./part1-theory.html">一·理论</a>
+        <a href="./part2-institutions.html">二·制度</a>
+        <a href="./part3-ends.html">三·目的</a>
+        <a href="./notes.html">脉络批评</a>
+        <a href="../index.html">← 书架</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">PAGE 02 · CORE CONCEPTS, GEOMETRY & INTERACTIVE LAB</div>
+      <h1>核心概念、几何图解与无知之幕实验室</h1>
+      <p class="lead">
+        要真正读懂《正义论》，必须跨过四道概念门槛：<strong>§12 的四种解释 2×2 矩阵</strong>、<strong>§13 差异原则的 OP 几何曲线</strong>、<strong>§14 三种程序正义</strong>，以及<strong>无知之幕下的分配权衡</strong>。
+      </p>
+    </header>
+
+    <section id="four-interpretations">
+      <h2>CONCEPT 01 · 第二原则的四种解释（§12）</h2>
+      <p>
+        “适合于每个人的利益”与“同等开放”这两个短语在日常语言中都很模糊。罗尔斯在 <span class="sec-tag">§12</span> 用一个 2×2 矩阵，把它们分别细分为两种含义，从而推导出四种政治经济体制，并证明只有右下角的<strong>民主平等</strong>真正排除了自然与社会的双重偶然性：
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>机会开放程度 \ 利益标准</th>
+              <th>效率原则（帕累托最优）</th>
+              <th>差异原则（最大化最少受惠者）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>前途向才能开放</strong><br>（仅形式机会平等，不矫正家庭背景）</td>
+              <td><strong>1. 自然自由体系</strong><br>古典放任自由市场。只要没有法律歧视，财富分配任由家庭出身与自然天赋决定——实际上纵容了“社会彩票”与“自然彩票”。</td>
+              <td><strong>3. 自然贵族制</strong><br>不强制打破阶层固化，但要求精英阶层的优势必须用于改善底层处境（类似贵族义务）。仍未保障实质机会平等。</td>
+            </tr>
+            <tr>
+              <td><strong>公平的机会平等</strong><br>（实质平等：矫正家庭与阶层起点差异）</td>
+              <td><strong>2. 自由平等</strong><br>通过公共教育与反垄断消除家庭出身差异，但仍允许天生智力/体能优势独占全部回报——排除了社会偶然性，仍纵容“自然彩票”。</td>
+              <td class="matrix-highlight"><strong>4. 民主平等（罗尔斯立场）</strong><br>先用「公平的机会平等」抵消家庭背景差距，再用「差异原则」把自然天赋的分布视为共同资产，使其利益惠及最少受惠者。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="op-curve">
+      <h2>CONCEPT 02 · 差异原则的几何图解：OP 曲线（§13）</h2>
+      <p>
+        在 <span class="sec-tag">§13</span>，罗尔斯画出了一张著名的贡献曲线（OP 曲线），用来说明<strong>差异原则既不是绝对平均主义，也不是效率至上主义</strong>。横轴 <code>x₁</code> 代表最受惠者（高才能/高收入群体）的期望前景，纵轴 <code>x₂</code> 代表最少受惠者的期望前景，45° 虚线表示绝对平等（<code>x₁ = x₂</code>）：
+      </p>
+
+      <div class="figure-box">
+        <svg viewBox="0 0 740 310" role="img" aria-label="罗尔斯差异原则 OP 曲线图">
+          <!-- 坐标轴 -->
+          <line x1="80" y1="260" x2="660" y2="260" stroke="#1b1c1e" stroke-width="2"/>
+          <line x1="80" y1="260" x2="80" y2="30" stroke="#1b1c1e" stroke-width="2"/>
+          <text x="650" y="282" text-anchor="end" font-family="monospace" font-size="12" fill="#1b1c1e">x₁ (最受惠者期望)</text>
+          <text x="86" y="42" font-family="monospace" font-size="12" fill="#1b1c1e">x₂ (最少受惠者期望)</text>
+
+          <!-- 45度绝对平等线 -->
+          <line x1="80" y1="260" x2="310" y2="30" stroke="#7a7f87" stroke-width="1.5" stroke-dasharray="6,5"/>
+          <text x="275" y="48" font-family="sans-serif" font-size="11.5" fill="#7a7f87">45° 绝对平等线 (x₁ = x₂)</text>
+
+          <!-- OP 贡献曲线 -->
+          <path d="M 80 260 Q 170 150 260 120 Q 350 90 420 92 Q 510 95 620 188" fill="none" stroke="#1f3f7a" stroke-width="3"/>
+
+          <!-- 点 E: 绝对平等点 -->
+          <circle cx="192" cy="148" r="5.5" fill="#ffffff" stroke="#1b1c1e" stroke-width="2"/>
+          <text x="152" y="138" font-family="monospace" font-size="12" font-weight="700" fill="#1b1c1e">E (平等点)</text>
+
+          <!-- 点 a: 差异原则最优点 (x2 最高点) -->
+          <line x1="406" y1="91" x2="406" y2="260" stroke="#1f3f7a" stroke-width="1.2" stroke-dasharray="4,4"/>
+          <line x1="80" y1="91" x2="406" y2="91" stroke="#1f3f7a" stroke-width="1.2" stroke-dasharray="4,4"/>
+          <circle cx="406" cy="91" r="6.5" fill="#1f3f7a" stroke="#1b1c1e" stroke-width="2"/>
+          <text x="406" y="72" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="700" fill="#1f3f7a">a · 差异原则最优点 (最大 x₂)</text>
+
+          <!-- 点 b: 帕累托有效但非正义区 -->
+          <circle cx="535" cy="128" r="5.5" fill="#a63a2b" stroke="#1b1c1e" stroke-width="2"/>
+          <text x="548" y="124" font-family="monospace" font-size="12" font-weight="700" fill="#a63a2b">b · 效率有效但非正义</text>
+          <text x="548" y="142" font-family="sans-serif" font-size="11.5" fill="#4e5259">(x₁ 更高，但 x₂ 已开始下降)</text>
+
+          <!-- 区域标注 -->
+          <text x="295" y="168" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f3f7a">← E 到 a：正向激励区间 →</text>
+          <text x="295" y="185" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#4e5259">差距扩大同时拉升了 x₁ 和 x₂</text>
+          <text x="520" y="218" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#a63a2b">a 之后：曲线下滑</text>
+          <text x="520" y="235" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#4e5259">继续扩大差距会损害底层</text>
+        </svg>
+        <div class="figure-caption">FIG. 01 · 重绘自《正义论》§13 OP 曲线。曲线最高点 a 即「差异原则」选定的唯一正义点：它在帕累托有效前沿上，且比绝对平等点 E 对双方都更好，但坚决止步于曲线开始下滑的 b 点之前。</div>
+      </div>
+    </section>
+
+    <section id="procedural-justice">
+      <h2>CONCEPT 03 · 三种程序正义的区分（§14）</h2>
+      <p>
+        为什么罗尔斯说“作为公平的正义”依赖<strong>纯粹程序正义</strong>？他在 <span class="sec-tag">§14</span> 做了伦理学与法学界极其经典的三分法：
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>类型</th>
+              <th>是否存在独立的结果标准？</th>
+              <th>程序能否必然达成该标准？</th>
+              <th>罗尔斯原书经典例子</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>完美程序正义</strong></td>
+              <td>有（例如每人分到一样大）</td>
+              <td>能（100% 保证）</td>
+              <td><strong>切蛋糕</strong>：切的人最后拿，结果必然均等。</td>
+            </tr>
+            <tr>
+              <td><strong>不完美程序正义</strong></td>
+              <td>有（无罪者不冤、有罪者受罚）</td>
+              <td>不能（即使严格遵守程序仍可能错判）</td>
+              <td><strong>刑事审判</strong>：证据规则再严密也无法绝对消除冤假错案。</td>
+            </tr>
+            <tr class="matrix-highlight">
+              <td><strong>纯粹程序正义</strong></td>
+              <td><strong>没有</strong>事先给定的独立结果标准</td>
+              <td>只要程序本身公平，任何跑出来的结果都是正义的</td>
+              <td><strong>公平赌博 / 原初状态</strong>：分配正义无法逐笔核查每个人的具体所得，只能把社会基本结构设计为公平的程序背景。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="lab">
+      <h2>INTERACTIVE LAB · 无知之幕分配模拟器</h2>
+      <p>
+        结合上面的 OP 曲线，假设你正站在「无知之幕」背后，完全不知道揭开幕布后你会落入 4 个社会阶层中的哪一个。拖动滑块或点击预设制度，亲自寻找那条曲线的最高点 <code>a</code>：
+      </p>
+
+      <div class="lab-panel">
+        <span class="mono-label">SIMULATION · 体验 OP 曲线与最大最小值规则</span>
+        <h3>制度激励与再分配权衡实验</h3>
+
+        <div class="preset-row" id="presetRow">
+          <button class="preset-btn" type="button" data-inc="0" data-red="100">点 E · 完全平均主义</button>
+          <button class="preset-btn active" type="button" data-inc="60" data-red="65">点 a · 罗尔斯差异原则区</button>
+          <button class="preset-btn" type="button" data-inc="90" data-red="20">点 b · 强效率 / 功利偏向</button>
+          <button class="preset-btn" type="button" data-inc="100" data-red="0">放任自由市场</button>
+        </div>
+
+        <div class="lab-controls">
+          <div class="control-group">
+            <label for="incentiveSlider">
+              <span>制度激励差距（允许分化做大蛋糕）</span>
+              <span id="incentiveVal">60</span>
+            </label>
+            <input id="incentiveSlider" type="range" min="0" max="100" value="60">
+          </div>
+          <div class="control-group">
+            <label for="redistSlider">
+              <span>税收与社会兜底强度（向底层倾斜）</span>
+              <span id="redistVal">65</span>
+            </label>
+            <input id="redistSlider" type="range" min="0" max="100" value="65">
+          </div>
+        </div>
+
+        <div class="lab-bars">
+          <div class="bar-row">
+            <span>顶层阶层</span>
+            <div class="bar-track"><div class="bar-fill" id="barTop"></div></div>
+            <span id="numTop">0</span>
+          </div>
+          <div class="bar-row">
+            <span>中上阶层</span>
+            <div class="bar-track"><div class="bar-fill" id="barUpper"></div></div>
+            <span id="numUpper">0</span>
+          </div>
+          <div class="bar-row">
+            <span>中下阶层</span>
+            <div class="bar-track"><div class="bar-fill" id="barLower"></div></div>
+            <span id="numLower">0</span>
+          </div>
+          <div class="bar-row">
+            <span><strong>最少受惠者</strong></span>
+            <div class="bar-track"><div class="bar-fill least" id="barLeast"></div></div>
+            <span id="numLeast"><strong>0</strong></span>
+          </div>
+        </div>
+
+        <div class="lab-summary">
+          <div class="lab-metrics">
+            <span>社会总福利（功利指标）：<strong id="metricTotal">0</strong></span>
+            <span>最少受惠者 x₂（罗尔斯指标）：<strong id="metricMin">0</strong></span>
+            <span>最高/最低比：<strong id="metricRatio">1.0x</strong></span>
+          </div>
+          <div id="labVerdict">结论生成中...</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>上一页：<a href="./index.html">← 总览</a></span>
+      <span>下一页：<a href="./part1-theory.html">第一编·理论精读（§1–§30） →</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const incSlider = document.getElementById('incentiveSlider');
+      const redSlider = document.getElementById('redistSlider');
+      const incVal = document.getElementById('incentiveVal');
+      const redVal = document.getElementById('redistVal');
+      const presetBtns = document.querySelectorAll('#presetRow .preset-btn');
+
+      const bars = {
+        top: document.getElementById('barTop'),
+        upper: document.getElementById('barUpper'),
+        lower: document.getElementById('barLower'),
+        least: document.getElementById('barLeast')
+      };
+      const nums = {
+        top: document.getElementById('numTop'),
+        upper: document.getElementById('numUpper'),
+        lower: document.getElementById('numLower'),
+        least: document.getElementById('numLeast')
+      };
+
+      const metricTotal = document.getElementById('metricTotal');
+      const metricMin = document.getElementById('metricMin');
+      const metricRatio = document.getElementById('metricRatio');
+      const labVerdict = document.getElementById('labVerdict');
+
+      function compute(inc, red) {
+        const efficiencyBoost = 1 + 0.72 * Math.sin((inc / 100) * (Math.PI / 2));
+        const taxDrag = 1 - 0.24 * Math.pow(red / 100, 1.8) * (inc / 100);
+        const totalPie = 200 * efficiencyBoost * taxDrag;
+
+        const spread = (inc / 100) * (1 - 0.72 * (red / 100));
+        const wTop = 0.25 + 0.26 * spread;
+        const wUpper = 0.25 + 0.06 * spread;
+        const wLower = 0.25 - 0.11 * spread;
+        const wLeast = Math.max(0.05, 1 - wTop - wUpper - wLower);
+
+        const top = Math.round(totalPie * wTop);
+        const upper = Math.round(totalPie * wUpper);
+        const lower = Math.round(totalPie * wLower);
+        const least = Math.round(totalPie * wLeast);
+
+        return { top, upper, lower, least, total: top + upper + lower + least };
+      }
+
+      function render() {
+        const inc = Number(incSlider.value);
+        const red = Number(redSlider.value);
+        incVal.textContent = inc;
+        redVal.textContent = red;
+
+        const r = compute(inc, red);
+        const maxScale = 160;
+
+        bars.top.style.width = `${Math.min(100, (r.top / maxScale) * 100)}%`;
+        bars.upper.style.width = `${Math.min(100, (r.upper / maxScale) * 100)}%`;
+        bars.lower.style.width = `${Math.min(100, (r.lower / maxScale) * 100)}%`;
+        bars.least.style.width = `${Math.min(100, (r.least / maxScale) * 100)}%`;
+
+        nums.top.textContent = r.top;
+        nums.upper.textContent = r.upper;
+        nums.lower.textContent = r.lower;
+        nums.least.innerHTML = `<strong>${r.least}</strong>`;
+
+        metricTotal.textContent = r.total;
+        metricMin.textContent = r.least;
+        metricRatio.textContent = `${(r.top / Math.max(1, r.least)).toFixed(1)}x`;
+
+        const equalBaseline = compute(0, 100).least;
+
+        if (inc === 0) {
+          labVerdict.innerHTML = `<strong>对应点 E（完全平均）：</strong>最少受惠者为 ${r.least}。罗尔斯认为：如果允许适度激励差距能让 x₂ 高于 ${equalBaseline}，固守绝对平均反而不正义。`;
+        } else if (r.least >= equalBaseline + 8) {
+          labVerdict.innerHTML = `<strong>对应点 a 附近（罗尔斯差异原则区间）：</strong>虽然存在 ${(r.top / r.least).toFixed(1)} 倍差距，但最少受惠者 x₂（${r.least}）显著高于完全平均点 E（${equalBaseline}），差距因惠及底层而获得正当性。`;
+        } else if (r.least < equalBaseline - 6) {
+          labVerdict.innerHTML = `<strong>对应点 b 之后（功利主义风险区）：</strong>社会总福利虽达 ${r.total}，但最少受惠者跌至 ${r.least}（低于平等点 ${equalBaseline}）。处于 OP 曲线下滑段，无知之幕后的理性人会拒绝该方案。`;
+        } else {
+          labVerdict.innerHTML = `<strong>过渡区间：</strong>底层境遇（${r.least}）接近平等基准（${equalBaseline}）。尝试继续微调「激励差距」与「兜底强度」，寻找让 x₂ 最大的顶点 a。`;
+        }
+      }
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          presetBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          incSlider.value = btn.dataset.inc;
+          redSlider.value = btn.dataset.red;
+          render();
+        });
+      });
+
+      [incSlider, redSlider].forEach((el) => {
+        el.addEventListener('input', () => {
+          presetBtns.forEach((b) => b.classList.remove('active'));
+          render();
+        });
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

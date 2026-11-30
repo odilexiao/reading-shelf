@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>通用书站模板 · 总览</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="./index.html">
+        <span class="brand-dot"></span>
+        <span>通用书站模板</span>
+      </a>
+      <div class="nav-links">
+        <a class="active" href="./index.html">总览</a>
+        <a href="./concepts.html">核心概念</a>
+        <a href="./reading.html">分章精读</a>
+        <a href="./notes.html">脉络与案例</a>
+        <a href="../index.html">← 书架</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">TEMPLATE 00 · OVERVIEW · 4-PAGE BLUEPRINT</div>
+      <h1>把一本书做成一座微型网站</h1>
+      <p class="lead">
+        这是 Reading Shelf 的标准单本书站模板。新增一本书时，不必写零散的长文，而是将全书拆解为「总览 → 核心概念与交互 → 分章精读 → 脉络与案例」四个互相链接的页面。
+      </p>
+    </header>
+
+    <div class="figure-box">
+      <svg viewBox="0 0 760 190" role="img" aria-label="单本书站四页结构图">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1b1c1e"/>
+          </marker>
+        </defs>
+        <rect x="20" y="45" width="150" height="92" fill="#ffffff" stroke="#1b1c1e" stroke-width="2"/>
+        <rect x="20" y="45" width="150" height="10" fill="#2b4c9b" stroke="#1b1c1e" stroke-width="1.5"/>
+        <text x="95" y="88" text-anchor="middle" font-family="serif" font-size="16" font-weight="700" fill="#1b1c1e">01 总览</text>
+        <text x="95" y="112" text-anchor="middle" font-family="monospace" font-size="11" fill="#4e5259">index.html</text>
+
+        <line x1="170" y1="91" x2="206" y2="91" stroke="#1b1c1e" stroke-width="2" marker-end="url(#arrow)"/>
+
+        <rect x="212" y="45" width="150" height="92" fill="#ffffff" stroke="#1b1c1e" stroke-width="2"/>
+        <rect x="212" y="45" width="150" height="10" fill="#2b4c9b" stroke="#1b1c1e" stroke-width="1.5"/>
+        <text x="287" y="88" text-anchor="middle" font-family="serif" font-size="16" font-weight="700" fill="#1b1c1e">02 核心概念</text>
+        <text x="287" y="112" text-anchor="middle" font-family="monospace" font-size="11" fill="#4e5259">SVG + 交互实验</text>
+
+        <line x1="362" y1="91" x2="398" y2="91" stroke="#1b1c1e" stroke-width="2" marker-end="url(#arrow)"/>
+
+        <rect x="404" y="45" width="150" height="92" fill="#ffffff" stroke="#1b1c1e" stroke-width="2"/>
+        <rect x="404" y="45" width="150" height="10" fill="#2b4c9b" stroke="#1b1c1e" stroke-width="1.5"/>
+        <text x="479" y="88" text-anchor="middle" font-family="serif" font-size="16" font-weight="700" fill="#1b1c1e">03 分章精读</text>
+        <text x="479" y="112" text-anchor="middle" font-family="monospace" font-size="11" fill="#4e5259">术语表 + 自测题</text>
+
+        <line x1="554" y1="91" x2="590" y2="91" stroke="#1b1c1e" stroke-width="2" marker-end="url(#arrow)"/>
+
+        <rect x="596" y="45" width="144" height="92" fill="#ffffff" stroke="#1b1c1e" stroke-width="2"/>
+        <rect x="596" y="45" width="144" height="10" fill="#2b4c9b" stroke="#1b1c1e" stroke-width="1.5"/>
+        <text x="668" y="88" text-anchor="middle" font-family="serif" font-size="16" font-weight="700" fill="#1b1c1e">04 脉络案例</text>
+        <text x="668" y="112" text-anchor="middle" font-family="monospace" font-size="11" fill="#4e5259">notes.html</text>
+      </svg>
+      <div class="figure-caption">FIG. 00 · 单本书站的信息架构：从全局地图进入概念机制，再落到原书章节与现实应用。</div>
+    </div>
+
+    <h2>阅读路径 · READING PATH</h2>
+    <div class="grid-3">
+      <div class="card">
+        <span class="mono-label">STEP 01 · 3 分钟</span>
+        <h3>先看总览与问题意识</h3>
+        <p>明确作者写这本书想反驳什么、想建立什么，避免一头扎进细节里迷路。</p>
+      </div>
+      <div class="card">
+        <span class="mono-label">STEP 02 · 10 分钟</span>
+        <h3>通过图解与交互吃透概念</h3>
+        <p>把全书最核心的 3～6 个概念可视化，必要时配一个小实验亲手调参感受边界条件。</p>
+      </div>
+      <div class="card">
+        <span class="mono-label">STEP 03 · 深度阅读</span>
+        <h3>对照分章精读做自测</h3>
+        <p>读完一章后合上书，尝试回答每章底部的「自测题」，再对照延伸案例检验迁移能力。</p>
+      </div>
+    </div>
+
+    <h2>页面导航 · CONCEPT MAP</h2>
+    <div class="grid-2">
+      <a class="card card-link" href="./concepts.html">
+        <span class="mono-label">PAGE 02 · CONCEPTS</span>
+        <h3>核心概念与交互实验室 →</h3>
+        <p>演示如何用概念卡片、内联 SVG 机制图和原生 JS 滑块组件解释抽象理论。</p>
+      </a>
+      <a class="card card-link" href="./reading.html">
+        <span class="mono-label">PAGE 03 · CLOSE READING</span>
+        <h3>分章精读与术语对照 →</h3>
+        <p>演示章节卡片、可折叠自测题（&lt;details&gt;）以及原书术语与日常语境的对照表。</p>
+      </a>
+      <a class="card card-link" href="./notes.html">
+        <span class="mono-label">PAGE 04 · CONTEXT & CASES</span>
+        <h3>历史脉络、案例与书评 →</h3>
+        <p>演示时间线、思想史对话、现实案例拆解以及读完之后的个人总评。</p>
+      </a>
+      <a class="card card-link" href="../index.html">
+        <span class="mono-label">ROOT · SHELF</span>
+        <h3>返回总书架 →</h3>
+        <p>回到根目录的书架索引页，使用顶部的分类标签与关键词检索切换其他书目。</p>
+      </a>
+    </div>
+
+    <footer class="site-footer">
+      <a href="../index.html">← 返回书架</a>
+      <span>下一页：<a href="./concepts.html">核心概念 →</a></span>
+    </footer>
+  </main>
+</body>
+</html>

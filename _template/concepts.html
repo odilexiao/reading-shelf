@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>通用书站模板 · 核心概念</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="./index.html">
+        <span class="brand-dot"></span>
+        <span>通用书站模板</span>
+      </a>
+      <div class="nav-links">
+        <a href="./index.html">总览</a>
+        <a class="active" href="./concepts.html">核心概念</a>
+        <a href="./reading.html">分章精读</a>
+        <a href="./notes.html">脉络与案例</a>
+        <a href="../index.html">← 书架</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">PAGE 02 · CORE CONCEPTS & INTERACTIVE LAB</div>
+      <h1>核心概念与交互实验室</h1>
+      <p class="lead">
+        好的读书笔记不是摘抄原话，而是把作者的思想模型拆解为「定义 → 机制图示 → 反例边界」。这里展示概念卡片与原生 JS 交互组件的标准写法。
+      </p>
+    </header>
+
+    <section id="c1">
+      <h2>CONCEPT 01 · 问题—机制—边界三段式</h2>
+      <div class="card">
+        <span class="mono-label">FRAMEWORK</span>
+        <h3>每个核心概念回答三个问题</h3>
+        <ul class="clean-list">
+          <li><strong>针对什么问题：</strong>作者引入这个概念，是为了解决前人理论中的什么漏洞？</li>
+          <li><strong>内部如何运转：</strong>核心变量之间是因果、权衡还是反馈关系？</li>
+          <li><strong>何时失效：</strong>这个概念的适用前提和常见批评是什么？</li>
+        </ul>
+      </div>
+
+      <div class="callout">
+        <strong>KEY INSIGHT：</strong>以后为《正义论》这类书制作概念页时，可以把「原初状态」「无知之幕」「最大最小值规则」「差异原则」分别写成独立的 Concept 区块，并添加页内锚点（如 <code>#veil-of-ignorance</code>）供其他页面引用。
+      </div>
+    </section>
+
+    <section id="lab">
+      <h2>INTERACTIVE LAB · 零依赖交互小实验示例</h2>
+      <p>
+        每个书站可以在核心概念页嵌入一个 30～60 行原生 JS 的小实验，让抽象原则变得“可触摸”。下面用一个简单的「精读留存模拟」演示交互组件的视觉样式：
+      </p>
+
+      <div class="lab-panel">
+        <span class="mono-label">DEMO WIDGET · 调参感受变化</span>
+        <h3>阅读方式与知识留存估算</h3>
+
+        <div class="lab-controls">
+          <div class="control-group">
+            <label for="inputRead">
+              <span>通读投入（小时）</span>
+              <span id="valRead">6 h</span>
+            </label>
+            <input id="inputRead" type="range" min="1" max="20" value="6">
+          </div>
+          <div class="control-group">
+            <label for="inputOutput">
+              <span>主动输出 / 自测比例</span>
+              <span id="valOutput">50%</span>
+            </label>
+            <input id="inputOutput" type="range" min="0" max="100" value="50">
+          </div>
+        </div>
+
+        <div class="lab-output">
+          <div>预计三个月后的有效迁移度：<strong id="scoreText">64 / 100</strong></div>
+          <div class="bar-track">
+            <div class="bar-fill" id="scoreBar"></div>
+          </div>
+          <div id="scoreHint">提示：兼顾输入与主动输出，笔记开始产生复利。</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>上一页：<a href="./index.html">← 总览</a></span>
+      <span>下一页：<a href="./reading.html">分章精读 →</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const readEl = document.getElementById('inputRead');
+      const outputEl = document.getElementById('inputOutput');
+      const valRead = document.getElementById('valRead');
+      const valOutput = document.getElementById('valOutput');
+      const scoreText = document.getElementById('scoreText');
+      const scoreBar = document.getElementById('scoreBar');
+      const scoreHint = document.getElementById('scoreHint');
+
+      function update() {
+        const hours = Number(readEl.value);
+        const outputPct = Number(outputEl.value);
+        valRead.textContent = `${hours} h`;
+        valOutput.textContent = `${outputPct}%`;
+
+        // 演示用非线性计算：纯输入边际递减，配合主动输出显著提升
+        const base = Math.min(45, hours * 3.2);
+        const bonus = (outputPct / 100) * 55;
+        const score = Math.round(Math.min(100, base + bonus));
+
+        scoreText.textContent = `${score} / 100`;
+        scoreBar.style.width = `${score}%`;
+
+        if (score < 40) {
+          scoreHint.textContent = '提示：偏向被动浏览，建议补充至少 2 道每章自测题。';
+        } else if (score < 75) {
+          scoreHint.textContent = '提示：输入与输出较均衡，适合再补一张核心概念图解。';
+        } else {
+          scoreHint.textContent = '提示：高留存区间，这套笔记已具备长期复用价值。';
+        }
+      }
+
+      readEl.addEventListener('input', update);
+      outputEl.addEventListener('input', update);
+      update();
+    })();
+  </script>
+</body>
+</html>

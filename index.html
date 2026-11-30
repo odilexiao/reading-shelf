@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lamy的书架 · Reading Shelf</title>
+  <style>
+    :root {
+      --paper: #fafaf7;
+      --card-bg: #ffffff;
+      --ink: #1b1c1e;
+      --ink-soft: #4e5259;
+      --ink-muted: #7a7f87;
+      --grid-line: rgba(43, 76, 155, 0.075);
+      --border: #1b1c1e;
+      --border-soft: rgba(27, 28, 30, 0.16);
+      --accent: #2b4c9b;
+      --shadow: 5px 5px 0 #1b1c1e;
+      --shadow-hover: 8px 8px 0 #1b1c1e;
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 56px 24px 72px;
+    }
+
+    /* 页眉 */
+    header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 28px;
+      margin-bottom: 32px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(34px, 5vw, 48px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      max-width: 660px;
+      font-size: 15px;
+      color: var(--ink-soft);
+    }
+
+    /* 检索与分类筛选栏 */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      appearance: none;
+      background: var(--card-bg);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      padding: 6px 14px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+    }
+
+    .pill:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 2px 2px 0 var(--border);
+    }
+
+    .pill.active {
+      background: var(--ink);
+      color: var(--paper);
+      box-shadow: 2px 2px 0 var(--accent);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 320px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--card-bg);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      padding: 8px 34px 8px 12px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      outline: none;
+      transition: box-shadow 0.12s ease;
+    }
+
+    .search-box input:focus {
+      box-shadow: 3px 3px 0 var(--accent);
+    }
+
+    .search-box input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 16px;
+      cursor: pointer;
+      display: none;
+      padding: 2px 6px;
+    }
+
+    .search-clear.visible {
+      display: block;
+    }
+
+    /* 区块标题 */
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+    }
+
+    .section-head::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-soft);
+    }
+
+    .count-badge {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* 书架网格 */
+    .shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .book-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      overflow: hidden;
+    }
+
+    .book-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .book-card.hidden {
+      display: none;
+    }
+
+    .spine {
+      height: 8px;
+      width: 100%;
+      background: var(--spine, var(--accent));
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .card-body {
+      padding: 20px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .book-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .status-dot {
+      color: var(--spine, var(--accent));
+      font-weight: 600;
+    }
+
+    .book-title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .book-author {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-soft);
+      margin-bottom: 12px;
+    }
+
+    .book-desc {
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border: 1px solid var(--border-soft);
+      color: var(--ink-soft);
+      background: var(--paper);
+    }
+
+    .tag.pages {
+      background: var(--spine, var(--accent));
+      color: #ffffff;
+      border-color: var(--spine, var(--accent));
+      font-weight: 600;
+    }
+
+    .card-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-soft);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* 待读占位卡片 */
+    .book-card.placeholder {
+      background: rgba(255, 255, 255, 0.55);
+      border-style: dashed;
+      box-shadow: none;
+      cursor: default;
+    }
+
+    .book-card.placeholder:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 56px 20px;
+      border: 1.5px dashed var(--border-soft);
+      background: rgba(255, 255, 255, 0.7);
+      font-family: var(--font-mono);
+      color: var(--ink-soft);
+      font-size: 14px;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    footer a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    footer a:hover {
+      border-bottom-color: var(--ink);
+    }
+
+    @media (max-width: 600px) {
+      .wrap {
+        padding: 36px 16px 56px;
+      }
+
+      .search-box {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">LAMY'S READING SHELF · 一个人的读书系统</div>
+      <h1>Lamy的书架</h1>
+      <p class="subtitle">
+        每一个文件夹是一座独立的微型书站。这里不堆砌零散摘录，而是通过总览、核心概念图解、分章精读与交互实验，把读过的书沉淀为可反复查阅的知识卡片。
+      </p>
+    </header>
+
+    <section class="toolbar" aria-label="筛选与检索">
+      <div class="filter-pills" id="filterPills">
+        <button class="pill active" type="button" data-category="all">全部</button>
+        <button class="pill" type="button" data-category="伦理学">伦理学</button>
+        <button class="pill" type="button" data-category="控制论">控制论</button>
+        <button class="pill" type="button" data-category="政治学">政治学</button>
+        <button class="pill" type="button" data-category="经济学">经济学</button>
+        <button class="pill" type="button" data-category="刑法">刑法</button>
+        <button class="pill" type="button" data-category="示例模板">示例模板</button>
+      </div>
+      <div class="search-box">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="搜索书名、作者或关键词..."
+          autocomplete="off"
+        >
+        <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索">×</button>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <span>■ 书目索引 · CATALOG</span>
+      <span class="count-badge" id="resultCount">共 1 本</span>
+    </div>
+
+    <main class="shelf-grid" id="shelfGrid">
+      <!-- BOOK 01 · 正义论 -->
+      <a
+        class="book-card"
+        href="./正义论/index.html"
+        style="--spine: #1f3f7a;"
+        data-category="伦理学"
+        data-keywords="正义论 罗尔斯 John Rawls A Theory of Justice 无知之幕 差异原则 原初状态 最大最小值 功利主义 社会契约 伦理学 政治哲学"
+      >
+        <div class="spine"></div>
+        <div class="card-body">
+          <div class="book-meta">
+            <span>BOOK 01 · ETHICS</span>
+            <span class="status-dot">● 伦理学</span>
+          </div>
+          <h2 class="book-title">正义论</h2>
+          <div class="book-author">约翰·罗尔斯 · A Theory of Justice (1971)</div>
+          <p class="book-desc">
+            按原书 §1–§87 深度精读：涵盖 §12 四种体制矩阵、§13 差异原则 OP 曲线、无知之幕模拟器、三大编逐章论证及四路学术交锋。
+          </p>
+          <div class="card-tags">
+            <span class="tag pages">6 页</span>
+            <span class="tag">§1–§87 精读</span>
+            <span class="tag">OP 曲线 + 模拟器</span>
+            <span class="tag">四大批评</span>
+          </div>
+          <div class="card-cta">
+            <span>进入书站</span>
+            <span>→</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 通用书站示例模板：新增正式书籍后可保留或移除 -->
+      <a
+        class="book-card"
+        href="./_template/index.html"
+        style="--spine: #2b4c9b;"
+        data-category="示例模板"
+        data-keywords="模板 示例 reading shelf 架构 交互 实验 读书笔记"
+      >
+        <div class="spine"></div>
+        <div class="card-body">
+          <div class="book-meta">
+            <span>TEMPLATE 00 · BLUEPRINT</span>
+            <span class="status-dot">● 模板</span>
+          </div>
+          <h2 class="book-title">通用书站模板</h2>
+          <div class="book-author">Reading Shelf 标准 4 页结构</div>
+          <p class="book-desc">
+            展示单本书站的标准骨架：总览与阅读路径、核心概念与 SVG 图解、原生 JS 交互组件、分章精读自测以及延伸笔记。
+          </p>
+          <div class="card-tags">
+            <span class="tag pages">4 页</span>
+            <span class="tag">SVG 图解</span>
+            <span class="tag">交互组件</span>
+            <span class="tag">分章自测</span>
+          </div>
+          <div class="card-cta">
+            <span>预览模板结构</span>
+            <span>→</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 待新增占位卡 -->
+      <div class="book-card placeholder" data-placeholder="true">
+        <div class="card-body">
+          <div class="book-meta">
+            <span>BOOK 02 · COMING SOON</span>
+            <span>○ 待上架</span>
+          </div>
+          <h2 class="book-title">下一本书</h2>
+          <div class="book-author">控制论 / 政治学 / 经济学 / 刑法</div>
+          <p class="book-desc">
+            依据 AGENTS.md 规范新建一个中文书名文件夹，复制或生成 4～6 页书站，再在此处追加一张卡片即可上架。
+          </p>
+          <div class="card-tags">
+            <span class="tag">按需扩展</span>
+            <span class="tag">零构建部署</span>
+          </div>
+          <div class="card-cta">
+            <span>准备就绪</span>
+            <span>+</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="empty-state" id="emptyState">
+      没有找到匹配的书目，试试换个关键词或切换回「全部」分类。
+    </div>
+
+    <footer>
+      <span>Lamy的书架 · 每一个文件夹是一本书</span>
+      <span>纯静态 HTML / CSS / JS · GitHub Pages 驱动</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const pills = document.querySelectorAll('#filterPills .pill');
+      const searchInput = document.getElementById('searchInput');
+      const searchClear = document.getElementById('searchClear');
+      const cards = Array.from(document.querySelectorAll('#shelfGrid .book-card:not([data-placeholder])'));
+      const placeholder = document.querySelector('#shelfGrid .book-card[data-placeholder]');
+      const resultCount = document.getElementById('resultCount');
+      const emptyState = document.getElementById('emptyState');
+
+      let activeCategory = 'all';
+
+      function applyFilter() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        searchClear.classList.toggle('visible', keyword.length > 0);
+
+        let visibleCount = 0;
+        cards.forEach((card) => {
+          const category = card.dataset.category || '';
+          const searchable = (
+            card.textContent + ' ' + (card.dataset.keywords || '')
+          ).toLowerCase();
+
+          const matchCategory = activeCategory === 'all' || category === activeCategory;
+          const matchKeyword = !keyword || searchable.includes(keyword);
+          const show = matchCategory && matchKeyword;
+
+          card.classList.toggle('hidden', !show);
+          if (show) visibleCount += 1;
+        });
+
+        // 仅在无筛选条件时展示占位卡
+        if (placeholder) {
+          const showPlaceholder = activeCategory === 'all' && !keyword;
+          placeholder.classList.toggle('hidden', !showPlaceholder);
+        }
+
+        resultCount.textContent = `共 ${visibleCount} 本`;
+        emptyState.classList.toggle('visible', visibleCount === 0);
+      }
+
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          pills.forEach((p) => p.classList.remove('active'));
+          pill.classList.add('active');
+          activeCategory = pill.dataset.category;
+          applyFilter();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilter);
+      searchClear.addEventListener('click', () => {
+        searchInput.value = '';
+        searchInput.focus();
+        applyFilter();
+      });
+
+      applyFilter();
+    })();
+  </script>
+</body>
+</html>
