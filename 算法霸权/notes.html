@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>算法霸权 · 争议、立法进展与术语表</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="./index.html">
+        <span class="brand-dot"></span>
+        <span>算法霸权 · Weapons of Math Destruction</span>
+      </a>
+      <div class="nav-links">
+        <a href="./index.html">总览</a>
+        <a href="./concepts.html">WMD 实验室</a>
+        <a href="./part1-education.html">上·教育广告</a>
+        <a href="./part2-justice-work.html">中·司法职场</a>
+        <a href="./part3-finance-civic.html">下·金融政治</a>
+        <a class="active" href="./notes.html">争议与术语</a>
+        <a href="../index.html">← 书架</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">PAGE 06 · REVIEWS, GLOBAL AI REGULATION & GLOSSARY</div>
+      <h1>书评争议、算法立法进展与术语表</h1>
+      <p class="lead">
+        结合豆瓣（约 7.1 分）、知乎与数据科学界的真实书评，客观看待《算法霸权》的启发与局限；同时追踪 2016 年出版至今，全球在算法规制与 AI 立法上给出的最新制度回应。
+      </p>
+    </header>
+
+    <h2>豆瓣与知乎书评的双面镜 · CRITICAL RECEPTION</h2>
+    <div class="grid-2">
+      <article class="card">
+        <span class="mono-label">PRAISE · 核心价值与启发</span>
+        <h3>一针刺破“技术中立”的集体幻觉</h3>
+        <ul class="clean-list">
+          <li><strong>由内行人揭盖子：</strong>作者本身是数学博士和华尔街宽客，她的批判不是外行的“技术恐惧”，而是精准指出了目标函数设定、代理变量与反馈闭环的技术软肋。</li>
+          <li><strong>案例极强代入感：</strong>从大学排名、老师被辞到保险定价和量刑评分，把晦涩的统计偏见翻译成了每个人都能感同身受的制度危机。</li>
+          <li><strong>精准预言后续十年：</strong>2018 年剑桥分析（Cambridge Analytica）丑闻、国内“外卖骑手困在系统里”与大数据杀熟，几乎都是本书案例的续集。</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="mono-label">CRITIQUE · 读者的反思与批评</span>
+        <h3>“只破不立”与情绪化倾向</h3>
+        <ul class="clean-list">
+          <li><strong>对策偏单薄：</strong>不少知乎与豆瓣高赞书评指出，前十章火力全开，但结语给出的“数据科学家希波克拉底誓言”“呼吁监管”落地路径偏空泛，缺乏操作抓手。</li>
+          <li><strong>忽略了人工决策的既有偏见：</strong>部分数据从业者反驳：人类法官、HR 和信贷员本身也充满隐性偏见与情绪波动——真正的问题不是“要不要用算法”，而是<strong>如何在“有偏见的人”和“可审计的算法”之间建立制衡</strong>。</li>
+          <li><strong>公平性的数学悖论：</strong>后续计算机科学界证明了「公平性不可兼得定理」（例如 COMPAS 争议中，不同群体基础发病率/犯罪率不同时，无法同时满足“校准一致”与“误报率一致”）——这说明公平本质上是<strong>价值选择，而非纯数学优化问题</strong>。</li>
+        </ul>
+      </article>
+    </div>
+
+    <h2>2016 年至今的全球算法立法回应 · LEGAL RESPONSES</h2>
+    <div class="grid-3">
+      <div class="card">
+        <span class="mono-label">EU · 欧盟</span>
+        <h3>GDPR &amp;《欧盟人工智能法案》</h3>
+        <p>GDPR 第 22 条确立了“不受纯自动化决策约束的权利”；2024 年通过的《AI 法案》直接按风险分级——<strong>明令禁止社会信用评分与无差别预测性警务</strong>，对招聘、信贷、司法等“高风险 AI”强制要求透明度、人工监督与合规审计。</p>
+      </div>
+      <div class="card">
+        <span class="mono-label">CHINA · 中国</span>
+        <h3>算法推荐管理规定与大模型备案</h3>
+        <p>2022 年《互联网信息服务算法推荐管理规定》明确要求平台<strong>禁止大数据杀熟、保障外卖骑手等新就业形态劳动者的合理派单与休息权、为用户提供关闭个性化推荐的选项</strong>，并建立算法备案与安全评估制度。</p>
+      </div>
+      <div class="card">
+        <span class="mono-label">US · 美国</span>
+        <h3>纽约市招聘 AI 审计法（Local Law 144）</h3>
+        <p>直接响应本书第 6 章的招聘黑箱问题：要求在纽约市使用自动化雇佣决策工具（AEDT）的雇主，必须每年进行<strong>独立第三方偏见审计</strong>并公开审计摘要，同时提前告知求职者允许其要求替代流程。</p>
+      </div>
+    </div>
+
+    <h2>核心术语精解表 · GLOSSARY (12 TERMS)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>术语（中 / 英）</th>
+            <th>对应章节</th>
+            <th>精准含义与直觉理解</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>数学杀伤性武器</strong><br>WMD</td>
+            <td><span class="sec-tag">Ch.1</span></td>
+            <td>同时具备<strong>不透明性、规模化、破坏性</strong>三大特征的黑箱算法模型。</td>
+          </tr>
+          <tr>
+            <td><strong>代理变量</strong><br>Proxy Variable</td>
+            <td><span class="sec-tag">Ch.1</span> <span class="sec-tag">Ch.8</span></td>
+            <td>当真实指标难以测量时采用的替代数据（如用邮政编码替代信用、用考分涨幅替代教学质量），极易暗藏阶层与种族偏见。</td>
+          </tr>
+          <tr>
+            <td><strong>恶性反馈循环</strong><br>Toxic Feedback Loop</td>
+            <td><span class="sec-tag">Ch.1</span> <span class="sec-tag">Ch.5</span></td>
+            <td>算法输出扭曲现实，扭曲后的现实又被当作“客观新数据”喂回模型，形成自我实现预言。</td>
+          </tr>
+          <tr>
+            <td><strong>古德哈特定律</strong><br>Goodhart's Law</td>
+            <td><span class="sec-tag">Ch.3</span></td>
+            <td>“当一项衡量指标变成竞争目标时，它就不再是一个好指标”（如高校为了刷 U.S. News 排名疯狂涨学费、虚报数据）。</td>
+          </tr>
+          <tr>
+            <td><strong>掠夺性广告</strong><br>Predatory Advertising</td>
+            <td><span class="sec-tag">Ch.4</span></td>
+            <td>利用大数据精准定位陷入债务、失业或焦虑的弱势人群，向其推销高利贷或劣质营利性大学。</td>
+          </tr>
+          <tr>
+            <td><strong>预测性警务</strong><br>Predictive Policing</td>
+            <td><span class="sec-tag">Ch.5</span></td>
+            <td>如 PredPol，用历史报案与轻罪抓捕数据预测高发街区，导致对低收入社区的循环过度执法。</td>
+          </tr>
+          <tr>
+            <td><strong>COMPAS 量刑评分</strong><br>Recidivism Risk Score</td>
+            <td><span class="sec-tag">Ch.5</span></td>
+            <td>商业再犯风险预测模型，因纳入亲属前科、社区环境且算法保密，引发严重的刑法正当程序争议。</td>
+          </tr>
+          <tr>
+            <td><strong>增值评估模型</strong><br>Value-Added Model (VAM)</td>
+            <td><span class="sec-tag">Ch.7</span></td>
+            <td>如华盛顿 IMPACT 系统，企图单靠学生年度考试涨幅量化教师贡献，因样本小、噪声大导致误辞优秀教师。</td>
+          </tr>
+          <tr>
+            <td><strong>即时排班</strong><br>Just-in-Time / Clopening</td>
+            <td><span class="sec-tag">Ch.7</span></td>
+            <td>按客流预测动态切分班次，令底层零售员工频繁遭遇“深夜关店+次日早开店”，剥夺生活可预测性。</td>
+          </tr>
+          <tr>
+            <td><strong>影子信用分</strong><br>e-score</td>
+            <td><span class="sec-tag">Ch.8</span></td>
+            <td>游离于传统征信法监管之外，依靠浏览、购物与社交痕迹生成的幕后商业信用评级。</td>
+          </tr>
+          <tr>
+            <td><strong>政治微定向</strong><br>Political Micro-targeting</td>
+            <td><span class="sec-tag">Ch.10</span></td>
+            <td>按选民画像精准投喂差异化甚至相互矛盾的政治广告与情绪内容，撕裂公共共识。</td>
+          </tr>
+          <tr>
+            <td><strong>算法审计</strong><br>Algorithmic Audit</td>
+            <td><span class="sec-tag">结语</span></td>
+            <td>由独立第三方对高风险模型的数据来源、代理变量、误判分布与公平性进行压力测试与公开问责。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>跨书延伸书单 · NEXT READS</h2>
+    <div class="card">
+      <span class="mono-label">FURTHER READING · 科技、法律与伦理</span>
+      <h3>推荐对读书目</h3>
+      <ul class="clean-list">
+        <li><strong>《代码 2.0》</strong>（劳伦斯·莱斯格 · <a href="../代码2.0/index.html">本馆已上架</a>）：从四模态规制与宪政理论高度，解释为什么算法能成为隐蔽法律。</li>
+        <li><strong>《正义论》</strong>（约翰·罗尔斯 · <a href="../正义论/index.html">本馆已上架</a>）：用“无知之幕”与“差异原则”为算法公平性提供最坚实的伦理学标尺。</li>
+        <li><strong>《自动不平等》</strong>（弗吉尼亚·尤班克斯）：聚焦福利救济、儿童保护与无家可归者系统中的数字贫民窟。</li>
+        <li><strong>《算法之美》</strong>（布莱恩·克里斯汀）：从正向视角理解算法思维的优雅，与《算法霸权》形成平衡对读。</li>
+      </ul>
+    </div>
+
+    <footer class="site-footer">
+      <span>上一页：<a href="./part3-finance-civic.html">← 下编：信贷、保险与公民操控</a></span>
+      <span><a href="../index.html">返回 Lamy 的书架 →</a></span>
+    </footer>
+  </main>
+</body>
+</html>

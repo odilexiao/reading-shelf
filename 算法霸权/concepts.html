@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>算法霸权 · WMD 特征与反馈闭环实验室</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="./index.html">
+        <span class="brand-dot"></span>
+        <span>算法霸权 · Weapons of Math Destruction</span>
+      </a>
+      <div class="nav-links">
+        <a href="./index.html">总览</a>
+        <a class="active" href="./concepts.html">WMD 实验室</a>
+        <a href="./part1-education.html">上·教育广告</a>
+        <a href="./part2-justice-work.html">中·司法职场</a>
+        <a href="./part3-finance-civic.html">下·金融政治</a>
+        <a href="./notes.html">争议与术语</a>
+        <a href="../index.html">← 书架</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">PAGE 02 · WMD ANATOMY, PROXY BIAS & FEEDBACK LOOP LAB</div>
+      <h1>WMD 三大特征与恶性反馈闭环实验室</h1>
+      <p class="lead">
+        奥尼尔并非反对一切数学模型——她赞美棒球统计模型，痛批的只是同时具备<strong>不透明性、规模化、破坏性</strong>三大特征的「数学杀伤性武器（WMDs）」，尤其是其中最致命的机制：<strong>代理变量 + 恶性反馈循环</strong>。
+      </p>
+    </header>
+
+    <section id="wmd-traits">
+      <h2>CONCEPT 01 · 良性模型 vs. 数学杀伤性武器（Ch.1）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>维度</th>
+              <th>良性模型（如棒球统计模型）</th>
+              <th>数学杀伤性武器 WMD（如量刑/教师/信贷黑箱）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>透明度 (Opacity)</strong></td>
+              <td>规则公开，所有人都能检验击球率与上垒率公式。</td>
+              <td class="matrix-highlight"><strong>黑箱保密</strong>：以商业机密为由隐藏权重，当事人既不知原因也无从申诉。</td>
+            </tr>
+            <tr>
+              <td><strong>数据质量与代理</strong></td>
+              <td>直接测量真实表现，数据全面且客观。</td>
+              <td class="matrix-highlight"><strong>粗糙代理变量 (Proxy)</strong>：拿邮政编码、消费记录、亲属前科代替真实能力或品行。</td>
+            </tr>
+            <tr>
+              <td><strong>规模 (Scale)</strong></td>
+              <td>局限于单一行业或小范围决策。</td>
+              <td class="matrix-highlight"><strong>指数级扩散</strong>：一套模型同时决定数百万人的就业、保费、贷款与刑期。</td>
+            </tr>
+            <tr>
+              <td><strong>反馈机制 (Feedback)</strong></td>
+              <td><strong>纠错型负反馈</strong>：预测输球了就立刻修正模型参数。</td>
+              <td class="matrix-highlight"><strong>破坏性正反馈</strong>：把模型自己制造的偏见结果当成“新数据”喂回训练，不断自我强化。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="feedback-diagram">
+      <h2>CONCEPT 02 · 恶性反馈闭环与“自我实现预言”</h2>
+      <div class="figure-box">
+        <svg viewBox="0 0 760 220" role="img" aria-label="WMD 恶性反馈循环示意图">
+          <defs>
+            <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#a63a2b"/>
+            </marker>
+          </defs>
+
+          <rect x="20" y="62" width="154" height="84" fill="#ffffff" stroke="#1b1c1e" stroke-width="2"/>
+          <text x="97" y="96" text-anchor="middle" font-family="serif" font-size="14.5" font-weight="700" fill="#1b1c1e">1. 历史偏见数据</text>
+          <text x="97" y="120" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#4e5259">低收入社区抓捕记录多</text>
+
+          <line x1="174" y1="104" x2="206" y2="104" stroke="#a63a2b" stroke-width="2.2" marker-end="url(#arr-red)"/>
+
+          <rect x="210" y="62" width="154" height="84" fill="#ffffff" stroke="#a63a2b" stroke-width="2"/>
+          <text x="287" y="96" text-anchor="middle" font-family="serif" font-size="14.5" font-weight="700" fill="#a63a2b">2. 模型输出预警</text>
+          <text x="287" y="120" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#4e5259">判定该邮编“高危”</text>
+
+          <line x1="364" y1="104" x2="396" y2="104" stroke="#a63a2b" stroke-width="2.2" marker-end="url(#arr-red)"/>
+
+          <rect x="400" y="62" width="154" height="84" fill="#ffffff" stroke="#1b1c1e" stroke-width="2"/>
+          <text x="477" y="96" text-anchor="middle" font-family="serif" font-size="14.5" font-weight="700" fill="#1b1c1e">3. 倾斜执法/拒贷</text>
+          <text x="477" y="120" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#4e5259">派去更多警力盘查轻罪</text>
+
+          <line x1="554" y1="104" x2="586" y2="104" stroke="#a63a2b" stroke-width="2.2" marker-end="url(#arr-red)"/>
+
+          <rect x="590" y="62" width="150" height="84" fill="#ffffff" stroke="#1b1c1e" stroke-width="2"/>
+          <text x="665" y="96" text-anchor="middle" font-family="serif" font-size="14.5" font-weight="700" fill="#1b1c1e">4. 抓捕数暴增</text>
+          <text x="665" y="120" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#4e5259">“证明”模型预测很准！</text>
+
+          <!-- 回到起点的恶性闭环 -->
+          <path d="M 665 146 L 665 190 L 97 190 L 97 152" fill="none" stroke="#a63a2b" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arr-red)"/>
+          <text x="380" y="182" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#a63a2b">TOXIC FEEDBACK LOOP · 将模型制造的偏差作为“客观事实”再次喂回训练</text>
+        </svg>
+        <div class="figure-caption">FIG. 01 · 为什么 WMD 越跑越偏？因为它把「抓捕率（执法投入的函数）」错当成了「真实犯罪率」，形成无法自拔的自我实现预言。</div>
+      </div>
+    </section>
+
+    <section id="lab">
+      <h2>INTERACTIVE LAB · 预测性警务 WMD 闭环模拟器</h2>
+      <p>
+        下面直接复现第 5 章的核心思想实验：假设<strong>富裕区 A</strong> 与<strong>低收入区 B</strong> 的<strong>真实违规率完全相同（都是 5%）</strong>。最初仅因为一点点历史偏好（例如 60% 的警力被派往 B 区），看看经过 10 轮模型迭代后，算法会如何把微小的初始偏见放大成惊人的系统性歧视：
+      </p>
+
+      <div class="lab-panel">
+        <span class="mono-label">SIMULATION · 真实违规率 A = B = 5%（完全平等前提）</span>
+        <h3>10 轮恶性反馈推演：算法如何凭空“制造”高危社区？</h3>
+
+        <div class="lab-controls">
+          <div class="control-group">
+            <label for="biasSlider">
+              <span>第 0 轮初始警力向 B 区倾斜比例</span>
+              <span id="biasVal">60%</span>
+            </label>
+            <input id="biasSlider" type="range" min="50" max="80" value="60">
+            <label class="toggle-line">
+              <input id="feedbackToggle" type="checkbox" checked>
+              <span>开启 WMD 恶性反馈（把历史盘查抓捕数直接喂回模型）</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="action-btn primary" id="btnStep" type="button">推演下一轮 (+1 年)</button>
+          <button class="action-btn" id="btnRun10" type="button">一键推演 10 轮</button>
+          <button class="action-btn" id="btnReset" type="button">重置第 0 轮</button>
+        </div>
+
+        <div class="lab-bars">
+          <div class="bar-row">
+            <span>富裕区 A 分配警力</span>
+            <div class="bar-track"><div class="bar-fill" id="barA"></div></div>
+            <span id="numA">40%</span>
+          </div>
+          <div class="bar-row">
+            <span><strong>低收入区 B 分配警力</strong></span>
+            <div class="bar-track"><div class="bar-fill danger" id="barB"></div></div>
+            <span id="numB"><strong>60%</strong></span>
+          </div>
+        </div>
+
+        <div class="lab-summary">
+          <div class="lab-metrics">
+            <span>当前轮次：<strong id="roundNum">第 0 轮</strong></span>
+            <span>模型累计记录 A 区案件：<strong id="casesA">0</strong></span>
+            <span>模型累计记录 B 区案件：<strong id="casesB">0</strong></span>
+          </div>
+          <div id="simNote">点击「推演下一轮」或「一键推演 10 轮」，观察在 A、B 真实违规率完全相等的前提下，算法输出如何发生剧烈偏移。</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>上一页：<a href="./index.html">← 总览</a></span>
+      <span>下一页：<a href="./part1-education.html">上编：模型解剖、教育与掠夺性广告 →</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const biasSlider = document.getElementById('biasSlider');
+      const biasVal = document.getElementById('biasVal');
+      const feedbackToggle = document.getElementById('feedbackToggle');
+      const btnStep = document.getElementById('btnStep');
+      const btnRun10 = document.getElementById('btnRun10');
+      const btnReset = document.getElementById('btnReset');
+
+      const barA = document.getElementById('barA');
+      const barB = document.getElementById('barB');
+      const numA = document.getElementById('numA');
+      const numB = document.getElementById('numB');
+      const roundNum = document.getElementById('roundNum');
+      const casesA = document.getElementById('casesA');
+      const casesB = document.getElementById('casesB');
+      const simNote = document.getElementById('simNote');
+
+      let round = 0;
+      let shareB = 0.60;
+      let totalA = 0;
+      let totalB = 0;
+
+      function render() {
+        const pctB = Math.round(shareB * 100);
+        const pctA = 100 - pctB;
+        barA.style.width = `${pctA}%`;
+        barB.style.width = `${pctB}%`;
+        numA.textContent = `${pctA}%`;
+        numB.innerHTML = `<strong>${pctB}%</strong>`;
+        roundNum.textContent = `第 ${round} 轮`;
+        casesA.textContent = totalA;
+        casesB.textContent = totalB;
+
+        if (round === 0) {
+          simNote.textContent = '初始状态：A、B 两区真实违规率完全相同（5%），仅初始警力略有倾斜。点击上方按钮开始推演。';
+        } else if (!feedbackToggle.checked) {
+          simNote.innerHTML = '<strong>已关闭恶性反馈（引入纠错审计）：</strong>模型不再盲目用“抓捕数”代表“犯罪率”，警力逐步回归 50% / 50% 的公平基线。';
+        } else if (pctB >= 85) {
+          simNote.innerHTML = `<strong>WMD 恶性闭环成型！</strong>尽管两区真实犯罪率完全一样，但算法现在把 <strong>${pctB}%</strong> 的警力全部压向 B 区，且账面上 B 区案件数（${totalB}）远超 A 区（${totalA}），模型自以为“预测极其精准”。`;
+        } else {
+          simNote.innerHTML = `第 ${round} 轮：B 区因为派驻警力更多，被发现的轻罪记录比 A 区多，模型据此判定 B 区“更危险”，下一轮继续加派警力。`;
+        }
+      }
+
+      function stepOnce() {
+        round += 1;
+        // 真实犯罪率均为 5%，被发现的案件数与投入警力成正比
+        const foundA = Math.round((1 - shareB) * 100 * 0.5);
+        const foundB = Math.round(shareB * 100 * 0.5);
+        totalA += foundA;
+        totalB += foundB;
+
+        if (feedbackToggle.checked) {
+          // 恶性正反馈：把历史抓捕占比叠加轻微放大后作为下一轮分配权重
+          const observedB = totalB / Math.max(1, totalA + totalB);
+          shareB = Math.min(0.95, shareB + (observedB - 0.5) * 0.32);
+        } else {
+          // 审计纠偏：逐步向真实 50/50 回归
+          shareB = shareB + (0.5 - shareB) * 0.4;
+        }
+        render();
+      }
+
+      function reset() {
+        round = 0;
+        shareB = Number(biasSlider.value) / 100;
+        totalA = 0;
+        totalB = 0;
+        biasVal.textContent = `${biasSlider.value}%`;
+        render();
+      }
+
+      biasSlider.addEventListener('input', reset);
+      btnStep.addEventListener('click', stepOnce);
+      btnRun10.addEventListener('click', () => {
+        for (let i = 0; i < 10; i += 1) stepOnce();
+      });
+      btnReset.addEventListener('click', reset);
+
+      reset();
+    })();
+  </script>
+</body>
+</html>
