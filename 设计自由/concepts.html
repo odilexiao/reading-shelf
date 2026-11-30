@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>设计自由 · 多样性与弛豫时间实验室</title>
+  <title>设计自由 · 多样性定律与弛豫时间</title>
   <link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
@@ -15,7 +15,7 @@
       </a>
       <div class="nav-links">
         <a href="./index.html">总览</a>
-        <a class="active" href="./concepts.html">多样性实验室</a>
+        <a class="active" href="./concepts.html">核心概念</a>
         <a href="./part1-lectures1-3.html">1–3讲·官僚与Cybersyn</a>
         <a href="./part2-lectures4-6.html">4–6讲·未来与自由人</a>
         <a href="../index.html">← 书架</a>
@@ -25,8 +25,8 @@
 
   <main class="page">
     <header class="hero">
-      <div class="eyebrow">PAGE 02 · ASHBY'S LAW, VARIETY ENGINEERING & RELAXATION TIME LAB</div>
-      <h1>必要多样性定律与弛豫时间实验室</h1>
+      <div class="eyebrow">PAGE 02 · ASHBY'S LAW, VARIETY ENGINEERING & RELAXATION TIME</div>
+      <h1>必要多样性定律、放大器与弛豫时间</h1>
       <p class="lead">
         斯塔福德·比尔用来诊断一切现代政府与大公司失灵的两把利刃：<strong>艾什比必要多样性定律（只有多样性才能吸收多样性）</strong>与<strong>弛豫时间（系统从冲击中恢复稳态所需的时间）</strong>。
       </p>
@@ -52,63 +52,35 @@
       </div>
     </section>
 
-    <section id="lab">
-      <h2>INTERACTIVE LAB · 官僚体制 vs. 自由机器（VSM）压力测试</h2>
-      <p>
-        调节「社会环境复杂度」「危机冲击频率」与「基层自治分权度（分布式多样性放大器）」，检验当前制度能否满足艾什比定律、跑赢弛豫时间：
-      </p>
-
-      <div class="lab-panel">
-        <span class="mono-label">SIMULATION · 比尔组织诊断仪</span>
-        <h3>制度多样性匹配与弛豫时间推演</h3>
-
-        <div class="preset-row" id="presetRow">
-          <button class="preset-btn active" type="button" data-e="85" data-f="75" data-a="15">僵化集权官僚（永久失衡）</button>
-          <button class="preset-btn" type="button" data-e="85" data-f="75" data-a="80">Cybersyn / VSM 分布式自治</button>
-          <button class="preset-btn" type="button" data-e="30" data-f="20" data-a="25">前现代慢速农业社会</button>
-          <button class="preset-btn" type="button" data-e="95" data-f="90" data-a="95">完全无中心放任（缺协调）</button>
-        </div>
-
-        <div class="lab-controls">
-          <div class="control-group">
-            <label for="slEnv"><span>社会环境复杂度（Variety）</span><span id="vEnv">85</span></label>
-            <input id="slEnv" type="range" min="10" max="100" value="85">
-          </div>
-          <div class="control-group">
-            <label for="slFreq"><span>外部危机冲击频率</span><span id="vFreq">75</span></label>
-            <input id="slFreq" type="range" min="10" max="100" value="75">
-          </div>
-          <div class="control-group">
-            <label for="slAuto"><span>基层自治与实时反馈度</span><span id="vAuto">15</span></label>
-            <input id="slAuto" type="range" min="0" max="100" value="15">
-          </div>
-        </div>
-
-        <div class="lab-bars">
-          <div class="bar-row">
-            <span>多样性吸收匹配度</span>
-            <div class="bar-track"><div class="bar-fill" id="bMatch"></div></div>
-            <span id="nMatch">0%</span>
-          </div>
-          <div class="bar-row">
-            <span>弛豫时间超载风险</span>
-            <div class="bar-track"><div class="bar-fill danger" id="bRelax"></div></div>
-            <span id="nRelax">0%</span>
-          </div>
-          <div class="bar-row">
-            <span>公民有效自由度</span>
-            <div class="bar-track"><div class="bar-fill ok" id="bFree"></div></div>
-            <span id="nFree">0%</span>
-          </div>
-        </div>
-
-        <div class="lab-summary">
-          <div class="lab-metrics">
-            <span>系统健康状态：<strong id="mState">-</strong></span>
-            <span>弛豫时间 vs 冲击周期：<strong id="mRatio">-</strong></span>
-          </div>
-          <div id="labDiag">诊断中...</div>
-        </div>
+    <section id="comparison">
+      <h2>CONCEPT 02 · 僵化官僚 vs. 自由机器（VSM）治理机制对照</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>控制论维度</th>
+              <th>传统金字塔官僚体制</th>
+              <th>斯塔福德·比尔「自由机器 / VSM」</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>应对环境多样性</strong></td>
+              <td>靠粗暴衰减器（层层审批、一刀切文件）强行压制民众与基层复杂度。</td>
+              <td><strong>分布式就地吸收：</strong>日常 95% 的变化由享有自治权的基层单元（系统 1）现场化解。</td>
+            </tr>
+            <tr>
+              <td><strong>信息传递与弛豫时间</strong></td>
+              <td>层层汇总导致数月滞后，弛豫时间远长于危机间隔，陷入“永久救火”。</td>
+              <td>实时数据流 + <strong>痛觉异常信号（Algedonic）</strong>，仅在越过阈值时瞬时直达高层。</td>
+            </tr>
+            <tr>
+              <td><strong>系统实际目的（POSIWID）</strong></td>
+              <td>逐渐异化为维护自身编制、预算与权力层级的“自我复制机器”。</td>
+              <td>服务于人类自由发展，把常规复杂性交给技术吸收，把创造与价值选择还给公民。</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -117,91 +89,5 @@
       <span>下一页：<a href="./part1-lectures1-3.html">第 1–3 讲精读：官僚与 Cybersyn →</a></span>
     </footer>
   </main>
-
-  <script>
-    (function () {
-      const slEnv = document.getElementById('slEnv');
-      const slFreq = document.getElementById('slFreq');
-      const slAuto = document.getElementById('slAuto');
-      const vEnv = document.getElementById('vEnv');
-      const vFreq = document.getElementById('vFreq');
-      const vAuto = document.getElementById('vAuto');
-      const presetBtns = document.querySelectorAll('#presetRow .preset-btn');
-
-      const bMatch = document.getElementById('bMatch');
-      const bRelax = document.getElementById('bRelax');
-      const bFree = document.getElementById('bFree');
-      const nMatch = document.getElementById('nMatch');
-      const nRelax = document.getElementById('nRelax');
-      const nFree = document.getElementById('nFree');
-      const mState = document.getElementById('mState');
-      const mRatio = document.getElementById('mRatio');
-      const labDiag = document.getElementById('labDiag');
-
-      function update() {
-        const e = Number(slEnv.value);
-        const f = Number(slFreq.value);
-        const a = Number(slAuto.value);
-
-        vEnv.textContent = e;
-        vFreq.textContent = f;
-        vAuto.textContent = a;
-
-        // 基层自治 + 适度宏观协调（75-85附近最优，95+缺乏顶层协调会略降）
-        const effectiveCap = a <= 85 ? (22 + a * 0.92) : (100 - (a - 85) * 1.6);
-        const match = Math.round(Math.max(10, Math.min(100, (effectiveCap / Math.max(20, e)) * 90)));
-
-        // 弛豫时间：集权越重、环境越复杂，恢复越慢
-        const relaxTime = Math.max(8, 95 - a * 0.72 + e * 0.25);
-        const shockGap = Math.max(15, 115 - f * 0.9);
-        const overload = Math.round(Math.min(100, (relaxTime / shockGap) * 48));
-
-        // 公民自由度：既需要基层自治空间，也需要系统不崩盘
-        const freedom = Math.round(Math.max(8, Math.min(100, a * 0.72 + match * 0.35 - overload * 0.22)));
-
-        bMatch.style.width = `${match}%`;
-        bRelax.style.width = `${overload}%`;
-        bFree.style.width = `${freedom}%`;
-        nMatch.textContent = `${match}%`;
-        nRelax.textContent = `${overload}%`;
-        nFree.textContent = `${freedom}%`;
-        mRatio.textContent = overload > 65 ? '恢复慢于冲击（永久失衡）' : '恢复快于冲击（稳态可控）';
-
-        if (overload >= 65) {
-          mState.textContent = '官僚瘫痪 / 永久救火';
-          labDiag.innerHTML = '<strong>比尔诊断（第一讲痛点）：</strong>官僚机构用僵化审批强行压制多样性，导致「弛豫时间」远长于危机间隔。制度修补已无济于事，必须重新设计分布式反馈架构。';
-        } else if (a >= 92 && e >= 70) {
-          mState.textContent = '缺乏宏观协调（碎片化）';
-          labDiag.innerHTML = '<strong>比尔诊断（第六讲警示）：</strong>自由绝不是无约束的放任自流！缺乏 VSM 高层（系统 3–5）的异常预警与整体协调，局部自治会演变为系统性混乱。';
-        } else if (match >= 75 && overload <= 45) {
-          mState.textContent = '可行系统（自由机器稳态）';
-          labDiag.innerHTML = '<strong>比尔理想区（Cybersyn / VSM）：</strong>日常决策充分下放基层以就地吸收多样性，顶层仅通过实时异常报告在越界时介入——既跑赢了弛豫时间，又最大化了人的自由。';
-        } else {
-          mState.textContent = '勉强维持（存在脆弱性）';
-          labDiag.innerHTML = '<strong>观察提示：</strong>当环境复杂度和冲击频率飙升时，只有把「基层自治与实时反馈」提高到 70–85 区间，才能同时守住稳定与自由。';
-        }
-      }
-
-      presetBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          presetBtns.forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          slEnv.value = btn.dataset.e;
-          slFreq.value = btn.dataset.f;
-          slAuto.value = btn.dataset.a;
-          update();
-        });
-      });
-
-      [slEnv, slFreq, slAuto].forEach((el) => {
-        el.addEventListener('input', () => {
-          presetBtns.forEach((b) => b.classList.remove('active'));
-          update();
-        });
-      });
-
-      update();
-    })();
-  </script>
 </body>
 </html>
