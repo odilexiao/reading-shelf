@@ -328,6 +328,157 @@
       display: block;
     }
 
+    /* 顶部快捷跳转待读书单 */
+    .todo-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--card-bg);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      white-space: nowrap;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .todo-jump:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 2px 2px 0 var(--border);
+    }
+
+    /* 待读书单板块 */
+    .reading-list-section {
+      margin-top: 56px;
+    }
+
+    .reading-list-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .reading-list-head .section-head {
+      margin-bottom: 0;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .todo-filter-btn {
+      appearance: none;
+      background: var(--card-bg);
+      color: var(--ink-soft);
+      border: 1.5px solid var(--border);
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+
+    .todo-filter-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .todo-board {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+      gap: 10px 24px;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      border-bottom: 1px dashed var(--border-soft);
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.12s ease;
+    }
+
+    .todo-item:hover {
+      background: var(--paper);
+    }
+
+    .todo-item.hidden {
+      display: none;
+    }
+
+    .todo-item input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .bracket-box {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      flex-shrink: 0;
+      line-height: 1.55;
+      min-width: 28px;
+    }
+
+    .todo-item.done .bracket-box {
+      color: #2d6a4f;
+    }
+
+    .todo-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .todo-title {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .todo-item.done .todo-title {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .todo-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .todo-cat {
+      padding: 0 6px;
+      border: 1px solid var(--border-soft);
+      background: var(--paper);
+      color: var(--ink-soft);
+    }
+
+    @media (max-width: 520px) {
+      .todo-board {
+        grid-template-columns: 1fr;
+        padding: 14px 12px;
+      }
+    }
+
     footer {
       margin-top: 64px;
       padding-top: 20px;
@@ -391,6 +542,11 @@
         >
         <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索">×</button>
       </div>
+      <a class="todo-jump" href="#readingList" id="todoJumpBtn">
+        <span>[ ] 待读书单</span>
+        <span id="todoJumpCount">0/16</span>
+        <span>↓</span>
+      </a>
     </section>
 
     <div class="section-head">
@@ -683,6 +839,163 @@
       没有找到匹配的书目，试试换个关键词或切换回「全部」分类。
     </div>
 
+    <!-- 待读书单板块 -->
+    <section class="reading-list-section" id="readingList" aria-label="待读书单">
+      <div class="reading-list-head">
+        <div class="section-head">
+          <span>■ 待读书单 · READING LIST</span>
+          <span class="count-badge" id="todoProgress">已读 0 / 16</span>
+        </div>
+        <button class="todo-filter-btn" id="todoHideDoneBtn" type="button">仅看未读</button>
+      </div>
+
+      <div class="todo-board" id="todoBoard">
+        <label class="todo-item" data-id="todo-01">
+          <input type="checkbox">
+          <span class="bracket-box">[ ]</span>
+          <span class="todo-info">
+            <span class="todo-title">《群体性孤独》</span>
+            <span class="todo-meta"><span>[美] 雪莉·特克尔</span><span class="todo-cat">科技与法律</span></span>
+          </span>
+        </label>
+
+        <label class="todo-item" data-id="todo-02">
+          <input type="checkbox">
+          <span class="bracket-box">[ ]</span>
+          <span class="todo-info">
+            <span class="todo-title">《责任原理：技术文明的伦理学尝试》</span>
+            <span class="todo-meta"><span>[德] 汉斯·约纳斯</span><span class="todo-cat">伦理学</span></span>
+          </span>
+        </label>
+
+        <label class="todo-item" data-id="todo-03">
+          <input type="checkbox">
+          <span class="bracket-box">[ ]</span>
+          <span class="todo-info">
+            <span class="todo-title">《刑法的道德界限》</span>
+            <span class="todo-meta"><span>[美] 乔尔·范伯格</span><span class="todo-cat">刑法</span></span>
+          </span>
+        </label>
+
+        <label class="todo-item" data-id="todo-04">
+          <input type="checkbox">
+          <span class="bracket-box">[ ]</span>
+          <span class="todo-info">
+            <span class="todo-title">《财产规则、责任规则与不可让渡性：大教堂的一个视角》</span>
+            <span class="todo-meta"><span>[美] 卡拉布雷西 / 梅拉梅德</span><span class="todo-cat">经济学</span></span>
+          </span>
+        </label>
+
+        <label class="todo-item" data-id="todo-05">
+          <input type="checkbox">
+          <span class="bracket-box">[ ]</span>
+          <span class="todo-info">
+            <span class="todo-title">《数据产权的私法构造》</span>
+            <span class="todo-meta"><span>文禹衡</span><span class="todo-cat">科技与法律</span></span>
+          </span>
+        </label>
+
+        <label class="todo-item" data-id="todo-06">
+          <input type="checkbox">
+          <span class="bracket-box">[ ]</span>
+          <span class="todo-info">
+            <span class="todo-title">《操纵的伦理》</span>
+            <span class="todo-meta"><span>[美] 罗伯特·N. 诺德</span><span class="todo-cat">伦理学</span></span>
+          </span>
+        </label>
+
+        <label class="todo-item" data-id="todo-07">
+          <input type="checkbox">
+          <span class="bracket-box">[ ]</span>
+          <span class="todo-info">
+            <span class="todo-title">《新物种》</span>
+            <span class="todo-meta"><span>[美] 凯特·达林</span><span class="todo-cat">科技与法律</span></span>
+          </span>
+        </label>
+
+        <label class="todo-item" data-id="todo-08">
+          <input type="checkbox">
+          <span class="bracket-box">[ ]</span>
+          <span class="todo-info">
+            <span class="todo-title">《风险与理性：安全、法律及环境》</span>
+            <span class="todo-meta"><span>[美] 凯斯·R. 桑斯坦</span><span class="todo-cat">科技与法律</span></span>
+          </span>
+        </label>
+
+        <label class="todo-item" data-id="todo-09">
+          <input type="checkbox">
+          <span class="bracket-box">[ ]</span>
+          <span class="todo-info">
+            <span class="todo-title">《道德形而上学奠基》</span>
+            <span class="todo-meta"><span>[德] 伊曼努尔·康德</span><span class="todo-cat">伦理学</span></span>
+          </span>
+        </label>
+
+        <label class="todo-item" data-id="todo-10">
+          <input type="checkbox">
+          <span class="bracket-box">[ ]</span>
+          <span class="todo-info">
+            <span class="todo-title">《风险社会：新的现代性之路》</span>
+            <span class="todo-meta"><span>[德] 乌尔里希·贝克</span><span class="todo-cat">政治学</span></span>
+          </span>
+        </label>
+
+        <label class="todo-item" data-id="todo-11">
+          <input type="checkbox">
+          <span class="bracket-box">[ ]</span>
+          <span class="todo-info">
+            <span class="todo-title">《权力之治：人工智能时代的算法规制》</span>
+            <span class="todo-meta"><span>张凌寒</span><span class="todo-cat">科技与法律</span></span>
+          </span>
+        </label>
+
+        <label class="todo-item" data-id="todo-12">
+          <input type="checkbox">
+          <span class="bracket-box">[ ]</span>
+          <span class="todo-info">
+            <span class="todo-title">《算法的法律规制》</span>
+            <span class="todo-meta"><span>丁晓东</span><span class="todo-cat">科技与法律</span></span>
+          </span>
+        </label>
+
+        <label class="todo-item" data-id="todo-13">
+          <input type="checkbox">
+          <span class="bracket-box">[ ]</span>
+          <span class="todo-info">
+            <span class="todo-title">《计算机的力量与人类理性》</span>
+            <span class="todo-meta"><span>[美] 约瑟夫·魏岑鲍姆</span><span class="todo-cat">科技与法律</span></span>
+          </span>
+        </label>
+
+        <label class="todo-item" data-id="todo-14">
+          <input type="checkbox">
+          <span class="bracket-box">[ ]</span>
+          <span class="todo-info">
+            <span class="todo-title">《依恋》</span>
+            <span class="todo-meta"><span>[英] 约翰·鲍尔比</span><span class="todo-cat">心理学</span></span>
+          </span>
+        </label>
+
+        <label class="todo-item" data-id="todo-15">
+          <input type="checkbox">
+          <span class="bracket-box">[ ]</span>
+          <span class="todo-info">
+            <span class="todo-title">《监控资本主义时代》</span>
+            <span class="todo-meta"><span>[美] 肖莎娜·祖博夫</span><span class="todo-cat">科技与法律</span></span>
+          </span>
+        </label>
+
+        <label class="todo-item" data-id="todo-16">
+          <input type="checkbox">
+          <span class="bracket-box">[ ]</span>
+          <span class="todo-info">
+            <span class="todo-title">《论自由》</span>
+            <span class="todo-meta"><span>[英] 约翰·斯图亚特·密尔</span><span class="todo-cat">政治学</span></span>
+          </span>
+        </label>
+      </div>
+    </section>
+
     <footer>
       <span>Lamy的书架 · 每一个文件夹是一本书</span>
       <span>纯静态 HTML / CSS / JS · GitHub Pages 驱动</span>
@@ -747,6 +1060,61 @@
       });
 
       applyFilter();
+
+      // 待读书单勾选与本地记忆（localStorage）
+      const STORAGE_KEY = 'lamy_reading_list_v1';
+      const todoItems = Array.from(document.querySelectorAll('#todoBoard .todo-item'));
+      const todoProgress = document.getElementById('todoProgress');
+      const todoJumpCount = document.getElementById('todoJumpCount');
+      const todoHideDoneBtn = document.getElementById('todoHideDoneBtn');
+      let hideDone = false;
+
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch (e) {
+        saved = {};
+      }
+
+      function syncTodoUI() {
+        let doneCount = 0;
+        todoItems.forEach((item) => {
+          const cb = item.querySelector('input[type="checkbox"]');
+          const box = item.querySelector('.bracket-box');
+          const isChecked = cb.checked;
+          item.classList.toggle('done', isChecked);
+          box.textContent = isChecked ? '[✓]' : '[ ]';
+          item.classList.toggle('hidden', hideDone && isChecked);
+          if (isChecked) doneCount += 1;
+        });
+        const total = todoItems.length;
+        todoProgress.textContent = `已读 ${doneCount} / ${total}`;
+        todoJumpCount.textContent = `${doneCount}/${total}`;
+      }
+
+      todoItems.forEach((item) => {
+        const id = item.dataset.id;
+        const cb = item.querySelector('input[type="checkbox"]');
+        if (typeof saved[id] === 'boolean') {
+          cb.checked = saved[id];
+        }
+        cb.addEventListener('change', () => {
+          saved[id] = cb.checked;
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+          } catch (e) {}
+          syncTodoUI();
+        });
+      });
+
+      todoHideDoneBtn.addEventListener('click', () => {
+        hideDone = !hideDone;
+        todoHideDoneBtn.classList.toggle('active', hideDone);
+        todoHideDoneBtn.textContent = hideDone ? '显示全部' : '仅看未读';
+        syncTodoUI();
+      });
+
+      syncTodoUI();
     })();
   </script>
 </body>
