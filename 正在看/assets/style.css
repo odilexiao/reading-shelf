@@ -1,0 +1,693 @@
+/* =========================================================
+   Lamy的书架 · 「正在看」横线手账摘抄本样式
+   ========================================================= */
+:root {
+  --accent: #2b4c9b;
+  --accent-soft: rgba(43, 76, 155, 0.08);
+  --paper: #fafaf7;
+  --sheet: #fdfbf5;
+  --card-bg: #ffffff;
+  --ink: #1b1c1e;
+  --ink-soft: #4e5259;
+  --ink-muted: #7a7f87;
+  --rule-line: rgba(43, 76, 155, 0.16);
+  --margin-red: rgba(166, 58, 43, 0.30);
+  --border: #1b1c1e;
+  --border-soft: rgba(27, 28, 30, 0.16);
+  --shadow: 4px 4px 0 #1b1c1e;
+  --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to right, var(--accent-soft) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--accent-soft) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* 顶部导航 */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(250, 250, 247, 0.95);
+  backdrop-filter: blur(6px);
+  border-bottom: 1.5px solid var(--border);
+}
+
+.nav-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 11px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  border: 1.5px solid var(--border);
+  display: inline-block;
+}
+
+.nav-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.save-badge {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #2d6a4f;
+  padding: 3px 9px;
+  background: rgba(45, 106, 79, 0.08);
+  border: 1px solid rgba(45, 106, 79, 0.35);
+}
+
+.btn {
+  appearance: none;
+  background: var(--card-bg);
+  color: var(--ink);
+  border: 1.5px solid var(--border);
+  padding: 5px 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+}
+
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 2px 2px 0 var(--border);
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn.danger {
+  color: #a63a2b;
+  border-color: rgba(166, 58, 43, 0.45);
+}
+
+/* 主体双栏布局：左侧书目列表 + 右侧横线手账 */
+.workspace {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 32px 24px 72px;
+  display: grid;
+  grid-template-columns: 248px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* 左侧在读书目栏 */
+.sidebar {
+  background: var(--card-bg);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  position: sticky;
+  top: 74px;
+}
+
+.sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1.5px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.book-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.book-tab {
+  width: 100%;
+  text-align: left;
+  background: var(--paper);
+  border: 1.5px solid var(--border-soft);
+  border-left: 5px solid var(--tab-color, var(--accent));
+  padding: 10px 11px;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.1s ease, background-color 0.1s ease;
+}
+
+.book-tab:hover {
+  border-color: var(--border);
+  border-left-color: var(--tab-color, var(--accent));
+  background: #ffffff;
+}
+
+.book-tab.active {
+  background: #ffffff;
+  border-color: var(--border);
+  border-left-color: var(--tab-color, var(--accent));
+  box-shadow: 3px 3px 0 var(--border);
+}
+
+.book-tab-title {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.book-tab-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.sidebar-tools {
+  border-top: 1px dashed var(--border-soft);
+  padding-top: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+/* 右侧手账主区 */
+.notebook-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+/* 书籍信息抬头卡 */
+.book-header-card {
+  background: var(--card-bg);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.book-ribbon {
+  height: 8px;
+  background: var(--accent);
+  border-bottom: 1.5px solid var(--border);
+}
+
+.book-header-body {
+  padding: 20px 24px 18px;
+}
+
+.book-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.inline-title-input {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ink);
+  border: none;
+  border-bottom: 1.5px dashed transparent;
+  background: transparent;
+  outline: none;
+  flex: 1;
+  min-width: 200px;
+}
+
+.inline-title-input:hover,
+.inline-title-input:focus {
+  border-bottom-color: var(--accent);
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.meta-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.meta-input {
+  border: none;
+  border-bottom: 1px solid var(--border-soft);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink);
+  padding: 2px 4px;
+  outline: none;
+  width: 140px;
+}
+
+.meta-input.short {
+  width: 56px;
+  text-align: center;
+}
+
+.meta-input:focus {
+  border-bottom-color: var(--accent);
+}
+
+.color-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.color-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  padding: 0;
+}
+
+.color-dot.active {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.progress-wrap {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.progress-track {
+  flex: 1;
+  height: 8px;
+  background: #eceae3;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  transition: width 0.2s ease;
+}
+
+/* =========================================================
+   核心视觉：条纹横线信纸摘抄本（Ruled Paper Sheet）
+   行距严格锁定 32px，与背景横线 1:1 对齐！
+   ========================================================= */
+.ruled-sheet-card {
+  background: var(--sheet);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 左侧经典红线装订边 */
+.ruled-sheet-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 44px;
+  width: 1.5px;
+  background: var(--margin-red);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.sheet-toolbar {
+  position: relative;
+  z-index: 3;
+  background: rgba(253, 251, 245, 0.96);
+  border-bottom: 1.5px solid var(--border);
+  padding: 12px 20px 12px 58px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sheet-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.sheet-stats {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+/* 自由书写横线稿纸区 */
+.ruled-textarea {
+  display: block;
+  width: 100%;
+  min-height: 288px;
+  border: none;
+  outline: none;
+  resize: vertical;
+  padding: 0 24px 24px 58px;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 32px;
+  color: var(--ink);
+  background-color: var(--sheet);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    var(--rule-line) 31px,
+    var(--rule-line) 32px
+  );
+  background-attachment: local;
+  background-position: 0 0;
+}
+
+.ruled-textarea::placeholder {
+  color: #9b9990;
+  font-style: italic;
+}
+
+/* 好词好句卡片摘抄录入区 */
+.excerpt-composer {
+  padding: 18px 24px 20px 58px;
+  border-bottom: 1.5px solid var(--border);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.composer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.composer-input {
+  border: 1.5px solid var(--border);
+  background: #ffffff;
+  padding: 5px 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink);
+  outline: none;
+}
+
+.composer-input:focus {
+  box-shadow: 2px 2px 0 var(--accent);
+}
+
+.composer-quote {
+  width: 100%;
+  min-height: 96px;
+  border: 1.5px solid var(--border);
+  padding: 0 14px;
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  line-height: 32px;
+  color: var(--ink);
+  background-color: var(--sheet);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    var(--rule-line) 31px,
+    var(--rule-line) 32px
+  );
+  background-attachment: local;
+  outline: none;
+  resize: vertical;
+  margin-bottom: 10px;
+}
+
+.composer-note {
+  width: 100%;
+  border: 1.5px solid var(--border-soft);
+  background: #ffffff;
+  padding: 8px 12px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  color: var(--ink);
+  outline: none;
+  margin-bottom: 10px;
+}
+
+.composer-note:focus {
+  border-color: var(--accent);
+}
+
+.composer-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 摘抄条纹列表 */
+.excerpt-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.excerpt-item {
+  position: relative;
+  padding: 16px 24px 16px 58px;
+  border-bottom: 1px dashed var(--border-soft);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    var(--rule-line) 31px,
+    var(--rule-line) 32px
+  );
+}
+
+.excerpt-item:last-child {
+  border-bottom: none;
+}
+
+.excerpt-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.excerpt-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.excerpt-pill {
+  background: var(--card-bg);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 1px 7px;
+  font-weight: 600;
+}
+
+.excerpt-quote {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 32px;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+
+.excerpt-comment {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.85);
+  border-left: 3px solid var(--accent);
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+
+.excerpt-ops {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.mini-btn {
+  appearance: none;
+  border: 1px solid var(--border-soft);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 7px;
+  cursor: pointer;
+}
+
+.mini-btn:hover {
+  border-color: var(--border);
+  color: var(--ink);
+}
+
+.mini-btn.del:hover {
+  border-color: #a63a2b;
+  color: #a63a2b;
+}
+
+.empty-excerpts {
+  padding: 36px 24px 36px 58px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+/* 新建书目弹窗 */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(27, 28, 30, 0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+  padding: 16px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+  box-shadow: 7px 7px 0 var(--border);
+  padding: 22px 24px;
+}
+
+.modal-card h3 {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  margin-bottom: 14px;
+}
+
+.form-field {
+  margin-bottom: 12px;
+}
+
+.form-field label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+
+.form-field input {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  padding: 8px 10px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  outline: none;
+}
+
+.form-field input:focus {
+  box-shadow: 2px 2px 0 var(--accent);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+@media (max-width: 840px) {
+  .workspace {
+    grid-template-columns: 1fr;
+    padding: 20px 16px 56px;
+  }
+
+  .sidebar {
+    position: static;
+  }
+
+  .ruled-sheet-card::before {
+    left: 22px;
+  }
+
+  .sheet-toolbar,
+  .ruled-textarea,
+  .excerpt-composer,
+  .excerpt-item,
+  .empty-excerpts {
+    padding-left: 34px;
+    padding-right: 16px;
+  }
+}

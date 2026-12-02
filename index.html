@@ -526,6 +526,7 @@
     <section class="toolbar" aria-label="筛选与检索">
       <div class="filter-pills" id="filterPills">
         <button class="pill active" type="button" data-category="all">全部</button>
+        <button class="pill" type="button" data-category="正在看">正在看</button>
         <button class="pill" type="button" data-category="伦理学">伦理学</button>
         <button class="pill" type="button" data-category="政治学">政治学</button>
         <button class="pill" type="button" data-category="经济学">经济学</button>
@@ -1004,11 +1005,111 @@
 
   <script>
     (function () {
+      const READING_NOW_KEY = 'lamy_reading_now_v1';
+      const DEFAULT_READING_NOW = [
+        {
+          id: 'book-demo-1',
+          title: '群体性孤独',
+          author: '[美] 雪莉·特克尔',
+          color: '#1d6f72',
+          curPage: 36,
+          totalPage: 360,
+          excerpts: [
+            { quote: '我们对技术的期待越来越多，但对彼此的期待却越来越少。' }
+          ],
+          freeNotes: ''
+        }
+      ];
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // 动态渲染「正在看」手账书目卡片到书架网格
+      const shelfGrid = document.getElementById('shelfGrid');
+      const placeholder = document.querySelector('#shelfGrid .book-card[data-placeholder]');
+
+      let readingNowBooks = DEFAULT_READING_NOW;
+      try {
+        const raw = localStorage.getItem(READING_NOW_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) readingNowBooks = parsed;
+        }
+      } catch (e) {}
+
+      readingNowBooks.forEach((b) => {
+        const card = document.createElement('a');
+        card.className = 'book-card';
+        card.href = `./正在看/index.html?book=${encodeURIComponent(b.id)}`;
+        card.style.setProperty('--spine', b.color || '#1d6f72');
+        card.dataset.category = '正在看';
+        const excerptCount = Array.isArray(b.excerpts) ? b.excerpts.length : 0;
+        const preview = (excerptCount > 0 && b.excerpts[0].quote)
+          ? `“${b.excerpts[0].quote.slice(0, 56)}${b.excerpts[0].quote.length > 56 ? '…' : ''}”`
+          : '点击翻开横线手账本，随时记录好词好句与阅读随感。';
+        card.dataset.keywords = `正在看 在读 手账 摘抄 ${b.title || ''} ${b.author || ''}`;
+        card.innerHTML = `
+          <div class="spine"></div>
+          <div class="card-body">
+            <div class="book-meta">
+              <span>READING NOW · 横线手账</span>
+              <span class="status-dot">● 正在看</span>
+            </div>
+            <h2 class="book-title">${escapeHtml(b.title || '未命名书目')}</h2>
+            <div class="book-author">${escapeHtml(b.author || '在读摘抄本')}</div>
+            <p class="book-desc">${escapeHtml(preview)}</p>
+            <div class="card-tags">
+              <span class="tag pages">${excerptCount} 条摘抄</span>
+              <span class="tag">P.${b.curPage || 0} / ${b.totalPage || 300}</span>
+              <span class="tag">可打字保存</span>
+            </div>
+            <div class="card-cta">
+              <span>翻开横线摘抄本</span>
+              <span>→</span>
+            </div>
+          </div>
+        `;
+        shelfGrid.insertBefore(card, placeholder);
+      });
+
+      // 在「正在看」分类下展示「+ 新增在读书目」快捷卡
+      const addNowCard = document.createElement('a');
+      addNowCard.className = 'book-card placeholder';
+      addNowCard.href = './正在看/index.html?new=1';
+      addNowCard.dataset.readingAdd = 'true';
+      addNowCard.style.cursor = 'pointer';
+      addNowCard.innerHTML = `
+        <div class="card-body">
+          <div class="book-meta">
+            <span>NEW NOTEBOOK · 手账</span>
+            <span>+ 新建</span>
+          </div>
+          <h2 class="book-title">新增在读书目</h2>
+          <div class="book-author">随时开启一本新的横线摘抄本</div>
+          <p class="book-desc">
+            支持自定义书名、作者、书脊色与阅读页码，内含横线好词好句摘抄流与整页随笔稿纸，自动本地保存并支持导出 Markdown。
+          </p>
+          <div class="card-tags">
+            <span class="tag">横线信纸</span>
+            <span class="tag">Markdown 导出</span>
+          </div>
+          <div class="card-cta">
+            <span>点击新建手账</span>
+            <span>+</span>
+          </div>
+        </div>
+      `;
+      shelfGrid.insertBefore(addNowCard, placeholder);
+
       const pills = document.querySelectorAll('#filterPills .pill');
       const searchInput = document.getElementById('searchInput');
       const searchClear = document.getElementById('searchClear');
-      const cards = Array.from(document.querySelectorAll('#shelfGrid .book-card:not([data-placeholder])'));
-      const placeholder = document.querySelector('#shelfGrid .book-card[data-placeholder]');
+      const cards = Array.from(document.querySelectorAll('#shelfGrid .book-card:not([data-placeholder]):not([data-reading-add])'));
       const resultCount = document.getElementById('resultCount');
       const emptyState = document.getElementById('emptyState');
 
@@ -1033,11 +1134,12 @@
           if (show) visibleCount += 1;
         });
 
-        // 仅在无筛选条件时展示占位卡
+        // 仅在无筛选条件时展示普通占位卡；在「正在看」分类时展示「+ 新增在读书目」卡
         if (placeholder) {
           const showPlaceholder = activeCategory === 'all' && !keyword;
           placeholder.classList.toggle('hidden', !showPlaceholder);
         }
+        addNowCard.classList.toggle('hidden', !(activeCategory === '正在看' && !keyword));
 
         resultCount.textContent = `共 ${visibleCount} 本`;
         emptyState.classList.toggle('visible', visibleCount === 0);

@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>正在看 · 横线手账摘抄本 · Lamy的书架</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="../index.html">
+        <span class="brand-dot" id="navDot"></span>
+        <span>正在看 · 横线摘抄手账</span>
+      </a>
+      <div class="nav-actions">
+        <span class="save-badge" id="saveBadge">✓ 已自动保存</span>
+        <button class="btn" id="btnExportMd" type="button">导出 Markdown</button>
+        <button class="btn" id="btnExportJson" type="button">备份 JSON</button>
+        <label class="btn" style="margin:0;">
+          导入恢复
+          <input id="inputImportJson" type="file" accept=".json" style="display:none;">
+        </label>
+        <a class="btn" href="../index.html">← 返回书架</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="workspace">
+    <!-- 左侧：在读书目切换 -->
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <span>■ 在读书目</span>
+        <span id="bookCountBadge">1 本</span>
+      </div>
+      <div class="book-list" id="bookList"></div>
+      <div class="sidebar-tools">
+        <button class="btn primary" id="btnNewBook" type="button" style="justify-content:center;">+ 新增在读书目</button>
+        <button class="btn danger" id="btnDeleteBook" type="button" style="justify-content:center;">删除当前书目</button>
+      </div>
+    </aside>
+
+    <!-- 右侧：当前书籍的横线手账 -->
+    <section class="notebook-shell">
+      <!-- 书籍抬头与进度 -->
+      <div class="book-header-card">
+        <div class="book-ribbon" id="bookRibbon"></div>
+        <div class="book-header-body">
+          <div class="book-title-row">
+            <input class="inline-title-input" id="fieldTitle" type="text" placeholder="点击输入书名">
+          </div>
+          <div class="meta-row">
+            <span class="meta-field">
+              <span>作者</span>
+              <input class="meta-input" id="fieldAuthor" type="text" placeholder="作者姓名">
+            </span>
+            <span class="meta-field">
+              <span>进度 P.</span>
+              <input class="meta-input short" id="fieldCurPage" type="number" min="0" value="0">
+              <span>/</span>
+              <input class="meta-input short" id="fieldTotalPage" type="number" min="1" value="300">
+            </span>
+            <span class="meta-field">
+              <span>书脊色</span>
+              <span class="color-dots" id="colorDots">
+                <button class="color-dot" type="button" data-color="#1f3f7a" style="background:#1f3f7a;" title="靛蓝"></button>
+                <button class="color-dot" type="button" data-color="#1d6f72" style="background:#1d6f72;" title="墨青"></button>
+                <button class="color-dot" type="button" data-color="#2d6a4f" style="background:#2d6a4f;" title="森林绿"></button>
+                <button class="color-dot" type="button" data-color="#b4651d" style="background:#b4651d;" title="琥珀赭"></button>
+                <button class="color-dot" type="button" data-color="#a63a2b" style="background:#a63a2b;" title="陶土红"></button>
+                <button class="color-dot" type="button" data-color="#5b3f8c" style="background:#5b3f8c;" title="黛紫"></button>
+              </span>
+            </span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+            <span id="progressPct">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 板块一：好词好句摘抄流（横线便签） -->
+      <div class="ruled-sheet-card">
+        <div class="sheet-toolbar">
+          <span class="sheet-label">■ 好词好句摘抄 · EXCERPTS</span>
+          <span class="sheet-stats" id="excerptCountText">共 0 条摘抄</span>
+        </div>
+
+        <div class="excerpt-composer">
+          <div class="composer-meta">
+            <input class="composer-input" id="inputPage" type="text" placeholder="页码，如 P.42" style="width:120px;">
+            <input class="composer-input" id="inputTag" type="text" placeholder="标签，如 金句 / 论证 / 疑问" style="flex:1;min-width:160px;">
+          </div>
+          <textarea
+            class="composer-quote"
+            id="inputQuote"
+            placeholder="在这里摘抄打动你的好词好句（可直接粘贴或手打，支持多行）..."
+          ></textarea>
+          <input
+            class="composer-note"
+            id="inputComment"
+            type="text"
+            placeholder="顺手写一句批注或联想（可选）..."
+          >
+          <div class="composer-footer">
+            <span class="sheet-stats">快捷键：Ctrl + Enter 快速存入</span>
+            <button class="btn primary" id="btnAddExcerpt" type="button">+ 存入摘抄本</button>
+          </div>
+        </div>
+
+        <div class="excerpt-list" id="excerptList"></div>
+      </div>
+
+      <!-- 板块二：整页自由横线随笔稿纸 -->
+      <div class="ruled-sheet-card">
+        <div class="sheet-toolbar">
+          <span class="sheet-label">■ 横线随笔稿纸 · FREE NOTES</span>
+          <span class="sheet-stats" id="charCountText">0 字 · 实时自动保存</span>
+        </div>
+        <textarea
+          class="ruled-textarea"
+          id="freeNotesArea"
+          placeholder="这里是一整页自由书写的横线信纸——随时记录读到一半的灵光一闪、章节大纲、或者想查证的问题……"
+        ></textarea>
+      </div>
+    </section>
+  </main>
+
+  <!-- 新增在读书目弹窗 -->
+  <div class="modal-backdrop" id="newBookModal">
+    <div class="modal-card">
+      <h3>新增在读书目</h3>
+      <div class="form-field">
+        <label for="newTitle">书名 *</label>
+        <input id="newTitle" type="text" placeholder="例如：群体性孤独">
+      </div>
+      <div class="form-field">
+        <label for="newAuthor">作者</label>
+        <input id="newAuthor" type="text" placeholder="例如：[美] 雪莉·特克尔">
+      </div>
+      <div class="form-field">
+        <label for="newTotal">总页数（用于显示进度条）</label>
+        <input id="newTotal" type="number" min="1" value="320">
+      </div>
+      <div class="modal-actions">
+        <button class="btn" id="btnCancelNew" type="button">取消</button>
+        <button class="btn primary" id="btnConfirmNew" type="button">创建并打开手账</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'lamy_reading_now_v1';
+
+      const DEFAULT_BOOKS = [
+        {
+          id: 'book-demo-1',
+          title: '群体性孤独',
+          author: '[美] 雪莉·特克尔',
+          color: '#1d6f72',
+          curPage: 36,
+          totalPage: 360,
+          updatedAt: '示例书目',
+          excerpts: [
+            {
+              id: 'ex-1',
+              page: 'P.18',
+              tag: '金句',
+              quote: '我们对技术的期待越来越多，但对彼此的期待却越来越少。',
+              comment: '示例摘抄：随时可以点右上角「删除」或直接在上方录入你自己的好词好句。',
+              createdAt: '示例'
+            }
+          ],
+          freeNotes: '这是一张横线随笔稿纸，点击即可直接打字。\n所有内容都会自动保存在你的浏览器本地，点击顶部「导出 Markdown」即可一键备份带走。'
+        }
+      ];
+
+      function loadBooks() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(DEFAULT_BOOKS));
+      }
+
+      let books = loadBooks();
+      let activeId = books[0].id;
+
+      // 读取 URL 参数（从书架点进特定书目或点 + 新增）
+      const params = new URLSearchParams(window.location.search);
+      const paramBook = params.get('book');
+      if (paramBook && books.some((b) => b.id === paramBook)) {
+        activeId = paramBook;
+      }
+
+      // DOM 引用
+      const saveBadge = document.getElementById('saveBadge');
+      const bookListEl = document.getElementById('bookList');
+      const bookCountBadge = document.getElementById('bookCountBadge');
+      const bookRibbon = document.getElementById('bookRibbon');
+      const navDot = document.getElementById('navDot');
+      const fieldTitle = document.getElementById('fieldTitle');
+      const fieldAuthor = document.getElementById('fieldAuthor');
+      const fieldCurPage = document.getElementById('fieldCurPage');
+      const fieldTotalPage = document.getElementById('fieldTotalPage');
+      const progressFill = document.getElementById('progressFill');
+      const progressPct = document.getElementById('progressPct');
+      const colorDots = document.querySelectorAll('#colorDots .color-dot');
+
+      const inputPage = document.getElementById('inputPage');
+      const inputTag = document.getElementById('inputTag');
+      const inputQuote = document.getElementById('inputQuote');
+      const inputComment = document.getElementById('inputComment');
+      const btnAddExcerpt = document.getElementById('btnAddExcerpt');
+      const excerptListEl = document.getElementById('excerptList');
+      const excerptCountText = document.getElementById('excerptCountText');
+
+      const freeNotesArea = document.getElementById('freeNotesArea');
+      const charCountText = document.getElementById('charCountText');
+
+      const btnNewBook = document.getElementById('btnNewBook');
+      const btnDeleteBook = document.getElementById('btnDeleteBook');
+      const newBookModal = document.getElementById('newBookModal');
+      const newTitle = document.getElementById('newTitle');
+      const newAuthor = document.getElementById('newAuthor');
+      const newTotal = document.getElementById('newTotal');
+      const btnCancelNew = document.getElementById('btnCancelNew');
+      const btnConfirmNew = document.getElementById('btnConfirmNew');
+
+      const btnExportMd = document.getElementById('btnExportMd');
+      const btnExportJson = document.getElementById('btnExportJson');
+      const inputImportJson = document.getElementById('inputImportJson');
+
+      function getActiveBook() {
+        return books.find((b) => b.id === activeId) || books[0];
+      }
+
+      function formatNow() {
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${d.getMonth() + 1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+
+      let saveTimer = null;
+      function persist(showFlash = true) {
+        const book = getActiveBook();
+        if (book) book.updatedAt = formatNow();
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(books));
+        } catch (e) {}
+        if (showFlash) {
+          saveBadge.textContent = '✓ 已自动保存';
+          clearTimeout(saveTimer);
+          saveTimer = setTimeout(() => {
+            saveBadge.textContent = '✓ 本地已同步';
+          }, 1200);
+        }
+      }
+
+      function applyThemeColor(color) {
+        document.documentElement.style.setProperty('--accent', color);
+        bookRibbon.style.background = color;
+        navDot.style.background = color;
+        colorDots.forEach((dot) => {
+          dot.classList.toggle('active', dot.dataset.color === color);
+        });
+      }
+
+      function updateProgressUI(book) {
+        const total = Math.max(1, Number(book.totalPage) || 1);
+        const cur = Math.max(0, Math.min(total, Number(book.curPage) || 0));
+        const pct = Math.round((cur / total) * 100);
+        progressFill.style.width = `${pct}%`;
+        progressPct.textContent = `${pct}%`;
+      }
+
+      function renderSidebar() {
+        bookCountBadge.textContent = `${books.length} 本`;
+        bookListEl.innerHTML = '';
+        books.forEach((b) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'book-tab' + (b.id === activeId ? ' active' : '');
+          btn.style.setProperty('--tab-color', b.color || '#1f3f7a');
+          btn.innerHTML = `
+            <span class="book-tab-title">《${escapeHtml(b.title || '未命名书目')}》</span>
+            <span class="book-tab-meta">
+              <span>${b.excerpts.length} 条摘抄</span>
+              <span>P.${b.curPage || 0}</span>
+            </span>
+          `;
+          btn.addEventListener('click', () => {
+            activeId = b.id;
+            renderAll();
+          });
+          bookListEl.appendChild(btn);
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderExcerpts(book) {
+        excerptCountText.textContent = `共 ${book.excerpts.length} 条摘抄`;
+        if (book.excerpts.length === 0) {
+          excerptListEl.innerHTML = '<div class="empty-excerpts">还没有摘抄，在上方横线框里写下第一句打动你的话吧。</div>';
+          return;
+        }
+        excerptListEl.innerHTML = '';
+        book.excerpts.forEach((ex) => {
+          const div = document.createElement('article');
+          div.className = 'excerpt-item';
+          div.innerHTML = `
+            <div class="excerpt-head">
+              <div class="excerpt-tags">
+                ${ex.page ? `<span class="excerpt-pill">${escapeHtml(ex.page)}</span>` : ''}
+                ${ex.tag ? `<span class="excerpt-pill">${escapeHtml(ex.tag)}</span>` : ''}
+                <span>${escapeHtml(ex.createdAt || '')}</span>
+              </div>
+              <div class="excerpt-ops">
+                <button class="mini-btn copy" type="button">复制</button>
+                <button class="mini-btn del" type="button">删除</button>
+              </div>
+            </div>
+            <div class="excerpt-quote">${escapeHtml(ex.quote)}</div>
+            ${ex.comment ? `<div class="excerpt-comment">${escapeHtml(ex.comment)}</div>` : ''}
+          `;
+          div.querySelector('.copy').addEventListener('click', () => {
+            const text = `${ex.quote}${ex.page ? `（${ex.page}）` : ''}`;
+            navigator.clipboard && navigator.clipboard.writeText(text);
+            const btn = div.querySelector('.copy');
+            btn.textContent = '已复制';
+            setTimeout(() => { btn.textContent = '复制'; }, 1000);
+          });
+          div.querySelector('.del').addEventListener('click', () => {
+            book.excerpts = book.excerpts.filter((item) => item.id !== ex.id);
+            persist();
+            renderExcerpts(book);
+            renderSidebar();
+          });
+          excerptListEl.appendChild(div);
+        });
+      }
+
+      function autoResizeFreeNotes() {
+        freeNotesArea.style.height = 'auto';
+        const lines = Math.max(9, Math.ceil(freeNotesArea.scrollHeight / 32));
+        freeNotesArea.style.height = `${lines * 32}px`;
+      }
+
+      function renderAll() {
+        const book = getActiveBook();
+        activeId = book.id;
+        applyThemeColor(book.color || '#1f3f7a');
+        fieldTitle.value = book.title || '';
+        fieldAuthor.value = book.author || '';
+        fieldCurPage.value = book.curPage || 0;
+        fieldTotalPage.value = book.totalPage || 300;
+        updateProgressUI(book);
+
+        freeNotesArea.value = book.freeNotes || '';
+        charCountText.textContent = `${freeNotesArea.value.length} 字 · 实时自动保存`;
+        autoResizeFreeNotes();
+
+        renderExcerpts(book);
+        renderSidebar();
+      }
+
+      // 实时保存抬头字段
+      fieldTitle.addEventListener('input', () => {
+        getActiveBook().title = fieldTitle.value;
+        persist();
+        renderSidebar();
+      });
+      fieldAuthor.addEventListener('input', () => {
+        getActiveBook().author = fieldAuthor.value;
+        persist();
+      });
+      fieldCurPage.addEventListener('input', () => {
+        const book = getActiveBook();
+        book.curPage = Number(fieldCurPage.value) || 0;
+        updateProgressUI(book);
+        persist();
+        renderSidebar();
+      });
+      fieldTotalPage.addEventListener('input', () => {
+        const book = getActiveBook();
+        book.totalPage = Math.max(1, Number(fieldTotalPage.value) || 1);
+        updateProgressUI(book);
+        persist();
+      });
+
+      colorDots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const book = getActiveBook();
+          book.color = dot.dataset.color;
+          applyThemeColor(book.color);
+          persist();
+          renderSidebar();
+        });
+      });
+
+      // 添加摘抄
+      function addExcerpt() {
+        const quote = inputQuote.value.trim();
+        if (!quote) {
+          inputQuote.focus();
+          return;
+        }
+        const book = getActiveBook();
+        book.excerpts.unshift({
+          id: 'ex-' + Date.now(),
+          page: inputPage.value.trim(),
+          tag: inputTag.value.trim() || '摘抄',
+          quote,
+          comment: inputComment.value.trim(),
+          createdAt: formatNow()
+        });
+        inputPage.value = '';
+        inputTag.value = '';
+        inputQuote.value = '';
+        inputComment.value = '';
+        persist();
+        renderExcerpts(book);
+        renderSidebar();
+      }
+
+      btnAddExcerpt.addEventListener('click', addExcerpt);
+      inputQuote.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          addExcerpt();
+        }
+      });
+
+      // 自由横线随笔实时保存
+      freeNotesArea.addEventListener('input', () => {
+        const book = getActiveBook();
+        book.freeNotes = freeNotesArea.value;
+        charCountText.textContent = `${freeNotesArea.value.length} 字 · 实时自动保存`;
+        autoResizeFreeNotes();
+        persist();
+      });
+
+      // 新建书目弹窗
+      function openNewModal() {
+        newTitle.value = '';
+        newAuthor.value = '';
+        newTotal.value = '320';
+        newBookModal.classList.add('open');
+        setTimeout(() => newTitle.focus(), 50);
+      }
+      function closeNewModal() {
+        newBookModal.classList.remove('open');
+      }
+      btnNewBook.addEventListener('click', openNewModal);
+      btnCancelNew.addEventListener('click', closeNewModal);
+      newBookModal.addEventListener('click', (e) => {
+        if (e.target === newBookModal) closeNewModal();
+      });
+
+      btnConfirmNew.addEventListener('click', () => {
+        const title = newTitle.value.trim();
+        if (!title) {
+          newTitle.focus();
+          return;
+        }
+        const palette = ['#1f3f7a', '#1d6f72', '#2d6a4f', '#b4651d', '#a63a2b', '#5b3f8c'];
+        const created = {
+          id: 'book-' + Date.now(),
+          title,
+          author: newAuthor.value.trim(),
+          color: palette[books.length % palette.length],
+          curPage: 0,
+          totalPage: Math.max(1, Number(newTotal.value) || 300),
+          updatedAt: formatNow(),
+          excerpts: [],
+          freeNotes: ''
+        };
+        books.unshift(created);
+        activeId = created.id;
+        persist();
+        closeNewModal();
+        renderAll();
+      });
+
+      // 删除当前书目
+      btnDeleteBook.addEventListener('click', () => {
+        if (books.length <= 1) {
+          alert('至少保留一本在读书目，你可以直接修改当前书名继续使用。');
+          return;
+        }
+        const book = getActiveBook();
+        if (!confirm(`确定删除《${book.title}》及其全部摘抄吗？建议先导出备份。`)) return;
+        books = books.filter((b) => b.id !== activeId);
+        activeId = books[0].id;
+        persist();
+        renderAll();
+      });
+
+      // 导出当前书目为 Markdown
+      btnExportMd.addEventListener('click', () => {
+        const book = getActiveBook();
+        const lines = [
+          `# 《${book.title}》读书摘抄`,
+          '',
+          `- **作者**：${book.author || '未填写'}`,
+          `- **阅读进度**：P.${book.curPage || 0} / ${book.totalPage || 300}`,
+          `- **导出时间**：${new Date().toLocaleString('zh-CN')}`,
+          '',
+          '## 好词好句摘抄',
+          ''
+        ];
+        if (book.excerpts.length === 0) {
+          lines.push('（暂无摘抄）', '');
+        } else {
+          book.excerpts.forEach((ex, idx) => {
+            const meta = [ex.page, ex.tag].filter(Boolean).join(' · ');
+            lines.push(`### ${idx + 1}. ${meta || '摘抄'}`);
+            lines.push(`> ${ex.quote.replace(/\n/g, '\n> ')}`);
+            if (ex.comment) lines.push('', `**随感**：${ex.comment}`);
+            lines.push('');
+          });
+        }
+        if (book.freeNotes && book.freeNotes.trim()) {
+          lines.push('## 横线随笔', '', book.freeNotes.trim(), '');
+        }
+        downloadBlob(lines.join('\n'), `${book.title || '读书摘抄'}.md`, 'text/markdown;charset=utf-8');
+      });
+
+      // 备份全部在读书目为 JSON
+      btnExportJson.addEventListener('click', () => {
+        downloadBlob(
+          JSON.stringify(books, null, 2),
+          `lamy-reading-now-backup.json`,
+          'application/json;charset=utf-8'
+        );
+      });
+
+      // 导入恢复 JSON
+      inputImportJson.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const imported = JSON.parse(String(reader.result));
+            if (!Array.isArray(imported) || imported.length === 0) {
+              alert('备份文件格式不正确。');
+              return;
+            }
+            books = imported;
+            activeId = books[0].id;
+            persist();
+            renderAll();
+            alert(`已成功恢复 ${books.length} 本在读书目！`);
+          } catch (err) {
+            alert('解析 JSON 备份失败，请确认文件完整。');
+          }
+        };
+        reader.readAsText(file);
+        inputImportJson.value = '';
+      });
+
+      function downloadBlob(content, filename, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      // 初始化
+      persist(false);
+      renderAll();
+      if (params.get('new') === '1') {
+        openNewModal();
+      }
+    })();
+  </script>
+</body>
+</html>
