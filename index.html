@@ -1034,48 +1034,56 @@
       const placeholder = document.querySelector('#shelfGrid .book-card[data-placeholder]');
 
       let readingNowBooks = DEFAULT_READING_NOW;
+      let hasLocalReadingNow = false;
       try {
         const raw = localStorage.getItem(READING_NOW_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) readingNowBooks = parsed;
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            readingNowBooks = parsed;
+            hasLocalReadingNow = true;
+          }
         }
       } catch (e) {}
 
-      readingNowBooks.forEach((b) => {
-        const card = document.createElement('a');
-        card.className = 'book-card';
-        card.href = `./正在看/index.html?book=${encodeURIComponent(b.id)}`;
-        card.style.setProperty('--spine', b.color || '#1d6f72');
-        card.dataset.category = '正在看';
-        const excerptCount = Array.isArray(b.excerpts) ? b.excerpts.length : 0;
-        const preview = (excerptCount > 0 && b.excerpts[0].quote)
-          ? `“${b.excerpts[0].quote.slice(0, 56)}${b.excerpts[0].quote.length > 56 ? '…' : ''}”`
-          : '点击翻开横线手账本，随时记录好词好句与阅读随感。';
-        card.dataset.keywords = `正在看 在读 手账 摘抄 ${b.title || ''} ${b.author || ''}`;
-        card.innerHTML = `
-          <div class="spine"></div>
-          <div class="card-body">
-            <div class="book-meta">
-              <span>READING NOW · 横线手账</span>
-              <span class="status-dot">● 正在看</span>
+      function mountReadingNowCards(list) {
+        shelfGrid.querySelectorAll('.book-card[data-dynamic-now="true"]').forEach((el) => el.remove());
+        list.forEach((b) => {
+          const card = document.createElement('a');
+          card.className = 'book-card';
+          card.dataset.dynamicNow = 'true';
+          card.href = `./正在看/index.html?book=${encodeURIComponent(b.id)}`;
+          card.style.setProperty('--spine', b.color || '#1d6f72');
+          card.dataset.category = '正在看';
+          const excerptCount = Array.isArray(b.excerpts) ? b.excerpts.length : 0;
+          const preview = (excerptCount > 0 && b.excerpts[0].quote)
+            ? `“${b.excerpts[0].quote.slice(0, 56)}${b.excerpts[0].quote.length > 56 ? '…' : ''}”`
+            : '点击翻开横线手账本，随时记录好词好句与阅读随感。';
+          card.dataset.keywords = `正在看 在读 手账 摘抄 ${b.title || ''} ${b.author || ''}`;
+          card.innerHTML = `
+            <div class="spine"></div>
+            <div class="card-body">
+              <div class="book-meta">
+                <span>READING NOW · 横线手账</span>
+                <span class="status-dot">● 正在看</span>
+              </div>
+              <h2 class="book-title">${escapeHtml(b.title || '未命名书目')}</h2>
+              <div class="book-author">${escapeHtml(b.author || '在读摘抄本')}</div>
+              <p class="book-desc">${escapeHtml(preview)}</p>
+              <div class="card-tags">
+                <span class="tag pages">${excerptCount} 条摘抄</span>
+                <span class="tag">P.${b.curPage || 0} / ${b.totalPage || 300}</span>
+                <span class="tag">可打字保存</span>
+              </div>
+              <div class="card-cta">
+                <span>翻开横线摘抄本</span>
+                <span>→</span>
+              </div>
             </div>
-            <h2 class="book-title">${escapeHtml(b.title || '未命名书目')}</h2>
-            <div class="book-author">${escapeHtml(b.author || '在读摘抄本')}</div>
-            <p class="book-desc">${escapeHtml(preview)}</p>
-            <div class="card-tags">
-              <span class="tag pages">${excerptCount} 条摘抄</span>
-              <span class="tag">P.${b.curPage || 0} / ${b.totalPage || 300}</span>
-              <span class="tag">可打字保存</span>
-            </div>
-            <div class="card-cta">
-              <span>翻开横线摘抄本</span>
-              <span>→</span>
-            </div>
-          </div>
-        `;
-        shelfGrid.insertBefore(card, placeholder);
-      });
+          `;
+          shelfGrid.insertBefore(card, addNowCard);
+        });
+      }
 
       // 在「正在看」分类下展示「+ 新增在读书目」快捷卡
       const addNowCard = document.createElement('a');
@@ -1105,17 +1113,18 @@
         </div>
       `;
       shelfGrid.insertBefore(addNowCard, placeholder);
+      mountReadingNowCards(readingNowBooks);
 
       const pills = document.querySelectorAll('#filterPills .pill');
       const searchInput = document.getElementById('searchInput');
       const searchClear = document.getElementById('searchClear');
-      const cards = Array.from(document.querySelectorAll('#shelfGrid .book-card:not([data-placeholder]):not([data-reading-add])'));
       const resultCount = document.getElementById('resultCount');
       const emptyState = document.getElementById('emptyState');
 
       let activeCategory = 'all';
 
       function applyFilter() {
+        const cards = Array.from(document.querySelectorAll('#shelfGrid .book-card:not([data-placeholder]):not([data-reading-add])'));
         const keyword = searchInput.value.trim().toLowerCase();
         searchClear.classList.toggle('visible', keyword.length > 0);
 
@@ -1162,6 +1171,19 @@
       });
 
       applyFilter();
+
+      // 若为全新设备（本地尚无存档），自动从云端 data/reading-now.json 拉取最新在读书目
+      if (!hasLocalReadingNow) {
+        fetch(`./data/reading-now.json?t=${Date.now()}`)
+          .then((res) => (res.ok ? res.json() : null))
+          .then((remote) => {
+            if (Array.isArray(remote) && remote.length > 0) {
+              mountReadingNowCards(remote);
+              applyFilter();
+            }
+          })
+          .catch(() => {});
+      }
 
       // 待读书单勾选与本地记忆（localStorage）
       const STORAGE_KEY = 'lamy_reading_list_v1';
