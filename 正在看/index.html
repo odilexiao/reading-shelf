@@ -16,6 +16,7 @@
       <div class="nav-actions">
         <span class="save-badge" id="saveBadge">✓ 已自动保存</span>
         <button class="btn primary" id="btnCloudSync" type="button">☁️ 同步到 GitHub</button>
+        <button class="btn" id="btnCloudSettings" type="button" title="云端同步设置 / 拉取最新">⚙️</button>
         <button class="btn" id="btnExportMd" type="button">导出 Markdown</button>
         <button class="btn" id="btnExportJson" type="button">备份 JSON</button>
         <label class="btn" style="margin:0;">
@@ -127,6 +128,34 @@
     </section>
   </main>
 
+  <!-- 云端同步设置弹窗 -->
+  <div class="modal-backdrop" id="cloudModal">
+    <div class="modal-card">
+      <h3>☁️ GitHub 云端同步设置</h3>
+      <p style="font-size:13px;color:var(--ink-soft);margin-bottom:12px;line-height:1.6;">
+        填写你的 GitHub 精细令牌（Fine-grained PAT，仅需勾选 <code>odilexiao/reading-shelf</code> 的 <strong>Contents: Read and write</strong> 权限）。令牌只保存在你当前浏览器的本地存储中，绝不会上传。
+      </p>
+      <div class="form-field">
+        <label for="ghTokenInput">GitHub Personal Access Token</label>
+        <input id="ghTokenInput" type="password" placeholder="github_pat_..." autocomplete="off">
+      </div>
+      <div style="font-size:12px;font-family:var(--font-mono);margin-bottom:10px;">
+        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:var(--accent);">→ 前往 GitHub 创建专属令牌</a>
+      </div>
+      <div id="cloudStatusMsg" style="font-size:12.5px;color:var(--ink-soft);min-height:18px;margin-bottom:6px;"></div>
+      <div class="modal-actions" style="flex-wrap:wrap;justify-content:space-between;">
+        <div style="display:flex;gap:6px;">
+          <button class="btn" id="btnCloudPull" type="button">从云端拉取</button>
+          <button class="btn danger" id="btnClearToken" type="button">清除令牌</button>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn" id="btnCancelCloud" type="button">关闭</button>
+          <button class="btn primary" id="btnSaveAndSync" type="button">保存并同步</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 新增在读书目弹窗 -->
   <div class="modal-backdrop" id="newBookModal">
     <div class="modal-card">
@@ -150,34 +179,15 @@
     </div>
   </div>
 
-  <!-- GitHub 云端同步弹窗 -->
-  <div class="modal-backdrop" id="syncModal">
-    <div class="modal-card" style="max-width:500px;">
-      <h3>☁️ 同步到 GitHub 云端</h3>
-      <p style="font-size:13px;color:var(--ink-soft);margin-bottom:12px;line-height:1.6;">
-        将当前全部在读书目与摘抄写入 <code>odilexiao/reading-shelf</code> 的 <code>data/reading-now.json</code>。Token 仅保存在你当前浏览器本地，不会上传到仓库。
-      </p>
-      <div class="form-field">
-        <label for="ghTokenInput">GitHub Fine-grained Token（仅需本仓库 Contents 读写权限）</label>
-        <input id="ghTokenInput" type="password" placeholder="粘贴 github_pat_... 或 ghp_...">
-      </div>
-      <div style="font-size:12px;color:var(--ink-muted);margin-bottom:12px;line-height:1.6;">
-        还没有 Token？<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:var(--accent);">点此去 GitHub 生成</a> → 选择 <strong>Only select repositories (reading-shelf)</strong> → Permissions 里把 <strong>Contents</strong> 设为 <strong>Read and write</strong> → 复制粘贴到上方即可。
-      </div>
-      <div id="syncStatusMsg" style="font-family:var(--font-mono);font-size:12px;color:var(--accent);min-height:18px;margin-bottom:8px;"></div>
-      <div class="modal-actions" style="justify-content:space-between;">
-        <button class="btn" id="btnPullCloud" type="button">↓ 从云端拉取覆盖本地</button>
-        <div style="display:flex;gap:8px;">
-          <button class="btn" id="btnCancelSync" type="button">关闭</button>
-          <button class="btn primary" id="btnPushCloud" type="button">☁️ 立即推送同步</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <script>
     (function () {
       const STORAGE_KEY = 'lamy_reading_now_v1';
+      const TS_KEY = 'lamy_reading_now_ts_v1';
+      const GH_TOKEN_KEY = 'lamy_gh_token_v1';
+      const GH_OWNER = 'odilexiao';
+      const GH_REPO = 'reading-shelf';
+      const GH_FILE_PATH = '正在看/data.json';
+      const GH_API_URL = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${encodeURIComponent('正在看')}/data.json`;
 
       const DEFAULT_BOOKS = [
         {
@@ -261,6 +271,16 @@
       const btnExportJson = document.getElementById('btnExportJson');
       const inputImportJson = document.getElementById('inputImportJson');
 
+      const btnCloudSync = document.getElementById('btnCloudSync');
+      const btnCloudSettings = document.getElementById('btnCloudSettings');
+      const cloudModal = document.getElementById('cloudModal');
+      const ghTokenInput = document.getElementById('ghTokenInput');
+      const cloudStatusMsg = document.getElementById('cloudStatusMsg');
+      const btnCloudPull = document.getElementById('btnCloudPull');
+      const btnClearToken = document.getElementById('btnClearToken');
+      const btnCancelCloud = document.getElementById('btnCancelCloud');
+      const btnSaveAndSync = document.getElementById('btnSaveAndSync');
+
       function getActiveBook() {
         return books.find((b) => b.id === activeId) || books[0];
       }
@@ -277,6 +297,9 @@
         if (book) book.updatedAt = formatNow();
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(books));
+          if (showFlash) {
+            localStorage.setItem(TS_KEY, String(Date.now()));
+          }
         } catch (e) {}
         if (showFlash) {
           saveBadge.textContent = '✓ 已自动保存';
@@ -609,174 +632,180 @@
         URL.revokeObjectURL(url);
       }
 
-      // 初始化
-      persist(false);
-      renderAll();
-      if (params.get('new') === '1') {
-        openNewModal();
-      }
-
       // =========================================================
-      // GitHub 云端同步（写入 data/reading-now.json）
+      // GitHub 云端同步逻辑（读写 正在看/data.json）
       // =========================================================
-      const GH_OWNER = 'odilexiao';
-      const GH_REPO = 'reading-shelf';
-      const GH_PATH = 'data/reading-now.json';
-      const TOKEN_KEY = 'lamy_gh_token_v1';
-
-      const btnCloudSync = document.getElementById('btnCloudSync');
-      const syncModal = document.getElementById('syncModal');
-      const ghTokenInput = document.getElementById('ghTokenInput');
-      const syncStatusMsg = document.getElementById('syncStatusMsg');
-      const btnCancelSync = document.getElementById('btnCancelSync');
-      const btnPushCloud = document.getElementById('btnPushCloud');
-      const btnPullCloud = document.getElementById('btnPullCloud');
-
-      function toBase64Utf8(str) {
+      function utf8ToBase64(str) {
         const bytes = new TextEncoder().encode(str);
         let bin = '';
         bytes.forEach((b) => { bin += String.fromCharCode(b); });
         return btoa(bin);
       }
 
-      function fromBase64Utf8(b64) {
+      function base64ToUtf8(b64) {
         const bin = atob(b64.replace(/\s/g, ''));
         const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
         return new TextDecoder().decode(bytes);
       }
 
-      function openSyncModal() {
-        try {
-          ghTokenInput.value = localStorage.getItem(TOKEN_KEY) || '';
-        } catch (e) {}
-        syncStatusMsg.textContent = '';
-        syncModal.classList.add('open');
+      function getSavedToken() {
+        try { return localStorage.getItem(GH_TOKEN_KEY) || ''; } catch (e) { return ''; }
       }
 
-      function closeSyncModal() {
-        syncModal.classList.remove('open');
+      function openCloudModal(msg = '') {
+        ghTokenInput.value = getSavedToken();
+        cloudStatusMsg.textContent = msg;
+        cloudModal.classList.add('open');
       }
 
-      btnCloudSync.addEventListener('click', openSyncModal);
-      btnCancelSync.addEventListener('click', closeSyncModal);
-      syncModal.addEventListener('click', (e) => {
-        if (e.target === syncModal) closeSyncModal();
-      });
+      function closeCloudModal() {
+        cloudModal.classList.remove('open');
+      }
 
-      async function pushToGitHub() {
-        const token = ghTokenInput.value.trim();
-        if (!token) {
-          syncStatusMsg.textContent = '请先粘贴你的 GitHub Token。';
-          ghTokenInput.focus();
-          return;
-        }
-        try { localStorage.setItem(TOKEN_KEY, token); } catch (e) {}
-
-        btnPushCloud.disabled = true;
-        syncStatusMsg.textContent = '☁️ 正在连接 GitHub 仓库…';
-
-        const apiUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_PATH}`;
-        const headers = {
-          'Authorization': `Bearer ${token}`,
-          'Accept': 'application/vnd.github+json',
-          'Content-Type': 'application/json'
-        };
-
+      async function pushToGitHub(token) {
+        btnCloudSync.disabled = true;
+        btnCloudSync.textContent = '☁️ 同步中...';
+        cloudStatusMsg.textContent = '正在连接 GitHub 仓库...';
         try {
-          let sha = null;
-          const getRes = await fetch(apiUrl, { headers });
+          const headers = {
+            Accept: 'application/vnd.github+json',
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          };
+
+          // 1. 获取当前文件 sha（若已存在）
+          let sha;
+          const getRes = await fetch(GH_API_URL + '?ref=main', { headers });
           if (getRes.ok) {
-            const getData = await getRes.json();
-            sha = getData.sha;
-          } else if (getRes.status !== 404) {
-            const errData = await getRes.json().catch(() => ({}));
-            throw new Error(errData.message || `读取失败 (${getRes.status})`);
+            const meta = await getRes.json();
+            sha = meta.sha;
+          } else if (getRes.status === 401 || getRes.status === 403) {
+            throw new Error('令牌无效或缺少 Contents 读写权限，请重新检查 Token。');
           }
 
-          const contentStr = JSON.stringify(books, null, 2) + '\n';
+          // 2. 写入最新 JSON
+          const nowTs = Date.now();
+          const payloadObj = { updatedTs: nowTs, books };
           const body = {
-            message: `docs(reading-now): 同步在读摘抄手账 (${books.length} 本)`,
-            content: toBase64Utf8(contentStr),
+            message: `sync(reading-now): 同步正在看手账摘抄 (${formatNow()})`,
+            content: utf8ToBase64(JSON.stringify(payloadObj, null, 2)),
             branch: 'main'
           };
           if (sha) body.sha = sha;
 
-          const putRes = await fetch(apiUrl, {
+          const putRes = await fetch(GH_API_URL, {
             method: 'PUT',
             headers,
             body: JSON.stringify(body)
           });
 
           if (!putRes.ok) {
-            const errData = await putRes.json().catch(() => ({}));
-            throw new Error(errData.message || `同步失败 (${putRes.status})`);
+            const errJson = await putRes.json().catch(() => ({}));
+            throw new Error(errJson.message || `HTTP ${putRes.status}`);
           }
 
-          syncStatusMsg.textContent = '✓ 已成功同步至 GitHub！约 1 分钟后线上全设备可见。';
-          saveBadge.textContent = '☁️ 云端已同步';
+          try { localStorage.setItem(TS_KEY, String(nowTs)); } catch (e) {}
+          saveBadge.textContent = '☁️ 已同步到 GitHub';
+          cloudStatusMsg.textContent = '✓ 同步成功！手机和其他设备打开网址约 1 分钟后可见（或在设置里点“从云端拉取”立即可见）。';
+          setTimeout(() => {
+            btnCloudSync.textContent = '☁️ 同步到 GitHub';
+          }, 1500);
+          return true;
         } catch (err) {
-          syncStatusMsg.textContent = `同步出错：${err.message}（请检查 Token 权限或网络）`;
+          cloudStatusMsg.textContent = '✗ 同步失败：' + err.message;
+          openCloudModal('✗ 同步失败：' + err.message);
+          return false;
         } finally {
-          btnPushCloud.disabled = false;
+          btnCloudSync.disabled = false;
+          if (btnCloudSync.textContent === '☁️ 同步中...') {
+            btnCloudSync.textContent = '☁️ 同步到 GitHub';
+          }
         }
       }
 
       async function pullFromGitHub(silent = false) {
-        if (!silent) {
-          btnPullCloud.disabled = true;
-          syncStatusMsg.textContent = '↓ 正在从云端拉取最新摘抄…';
-        }
+        const token = getSavedToken();
         try {
-          let remoteBooks = null;
-          const token = (function () {
-            try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; }
-          })();
-
-          // 优先通过 GitHub API（无 CDN 缓存延迟）；无 Token 时直接读取静态 JSON
+          let cloudData = null;
           if (token) {
-            const apiUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_PATH}?t=${Date.now()}`;
-            const res = await fetch(apiUrl, {
+            const res = await fetch(GH_API_URL + '?ref=main', {
               headers: {
-                'Authorization': `Bearer ${token}`,
-                'Accept': 'application/vnd.github+json'
-              }
+                Accept: 'application/vnd.github+json',
+                Authorization: `Bearer ${token}`
+              },
+              cache: 'no-store'
             });
             if (res.ok) {
-              const data = await res.json();
-              remoteBooks = JSON.parse(fromBase64Utf8(data.content));
+              const json = await res.json();
+              cloudData = JSON.parse(base64ToUtf8(json.content));
             }
           }
-
-          if (!remoteBooks) {
-            const res = await fetch(`../${GH_PATH}?t=${Date.now()}`);
-            if (res.ok) remoteBooks = await res.json();
+          if (!cloudData) {
+            const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
+            if (res.ok) cloudData = await res.json();
           }
+          if (!cloudData || !Array.isArray(cloudData.books) || cloudData.books.length === 0) {
+            if (!silent) cloudStatusMsg.textContent = '云端暂无可拉取的手账数据。';
+            return;
+          }
+          const localTs = Number(localStorage.getItem(TS_KEY) || '0');
+          const cloudTs = Number(cloudData.updatedTs || '0');
 
-          if (Array.isArray(remoteBooks) && remoteBooks.length > 0) {
-            books = remoteBooks;
-            if (!books.some((b) => b.id === activeId)) {
-              activeId = books[0].id;
-            }
-            persist(false);
+          if (!silent || cloudTs > localTs || !localStorage.getItem(STORAGE_KEY)) {
+            books = cloudData.books;
+            if (!books.some((b) => b.id === activeId)) activeId = books[0].id;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(books));
+            localStorage.setItem(TS_KEY, String(cloudTs || Date.now()));
             renderAll();
-            if (!silent) syncStatusMsg.textContent = `✓ 已从云端拉取 ${books.length} 本书目！`;
-          } else if (!silent) {
-            syncStatusMsg.textContent = '云端暂无可拉取的书目数据。';
+            saveBadge.textContent = '☁️ 已同步云端最新';
+            if (!silent) cloudStatusMsg.textContent = `✓ 已从云端拉取 ${books.length} 本在读书目！`;
           }
-        } catch (err) {
-          if (!silent) syncStatusMsg.textContent = `拉取失败：${err.message}`;
-        } finally {
-          if (!silent) btnPullCloud.disabled = false;
+        } catch (e) {
+          if (!silent) cloudStatusMsg.textContent = '✗ 拉取失败，请检查网络连接。';
         }
       }
 
-      btnPushCloud.addEventListener('click', pushToGitHub);
-      btnPullCloud.addEventListener('click', () => pullFromGitHub(false));
+      btnCloudSync.addEventListener('click', () => {
+        const token = getSavedToken();
+        if (!token) {
+          openCloudModal('首次同步请先粘贴你的 GitHub 令牌（仅保存在本机浏览器）。');
+        } else {
+          pushToGitHub(token);
+        }
+      });
 
-      // 如果当前浏览器是全新设备（还没有本地存档），自动从云端静默拉取一次
-      if (!localStorage.getItem(STORAGE_KEY + '_inited')) {
-        try { localStorage.setItem(STORAGE_KEY + '_inited', '1'); } catch (e) {}
-        pullFromGitHub(true);
+      btnCloudSettings.addEventListener('click', () => openCloudModal());
+      btnCancelCloud.addEventListener('click', closeCloudModal);
+      cloudModal.addEventListener('click', (e) => {
+        if (e.target === cloudModal) closeCloudModal();
+      });
+
+      btnSaveAndSync.addEventListener('click', async () => {
+        const token = ghTokenInput.value.trim();
+        if (!token) {
+          cloudStatusMsg.textContent = '请先输入 GitHub Token。';
+          ghTokenInput.focus();
+          return;
+        }
+        try { localStorage.setItem(GH_TOKEN_KEY, token); } catch (e) {}
+        const ok = await pushToGitHub(token);
+        if (ok) setTimeout(closeCloudModal, 900);
+      });
+
+      btnCloudPull.addEventListener('click', () => pullFromGitHub(false));
+
+      btnClearToken.addEventListener('click', () => {
+        try { localStorage.removeItem(GH_TOKEN_KEY); } catch (e) {}
+        ghTokenInput.value = '';
+        cloudStatusMsg.textContent = '已清除本机保存的令牌。';
+      });
+
+      // 初始化：先本地秒开，再静默检查云端是否有更新版本
+      persist(false);
+      renderAll();
+      pullFromGitHub(true);
+      if (params.get('new') === '1') {
+        openNewModal();
       }
     })();
   </script>

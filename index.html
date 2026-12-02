@@ -1030,31 +1030,57 @@
       }
 
       // 动态渲染「正在看」手账书目卡片到书架网格
+      const READING_NOW_TS_KEY = 'lamy_reading_now_ts_v1';
       const shelfGrid = document.getElementById('shelfGrid');
       const placeholder = document.querySelector('#shelfGrid .book-card[data-placeholder]');
 
       let readingNowBooks = DEFAULT_READING_NOW;
-      let hasLocalReadingNow = false;
       try {
         const raw = localStorage.getItem(READING_NOW_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            readingNowBooks = parsed;
-            hasLocalReadingNow = true;
-          }
+          if (Array.isArray(parsed) && parsed.length > 0) readingNowBooks = parsed;
         }
       } catch (e) {}
 
-      function mountReadingNowCards(list) {
-        shelfGrid.querySelectorAll('.book-card[data-dynamic-now="true"]').forEach((el) => el.remove());
+      // 在「正在看」分类下展示「+ 新增在读书目」快捷卡
+      const addNowCard = document.createElement('a');
+      addNowCard.className = 'book-card placeholder';
+      addNowCard.href = './正在看/index.html?new=1';
+      addNowCard.dataset.readingAdd = 'true';
+      addNowCard.style.cursor = 'pointer';
+      addNowCard.innerHTML = `
+        <div class="card-body">
+          <div class="book-meta">
+            <span>NEW NOTEBOOK · 手账</span>
+            <span>+ 新建</span>
+          </div>
+          <h2 class="book-title">新增在读书目</h2>
+          <div class="book-author">随时开启一本新的横线摘抄本</div>
+          <p class="book-desc">
+            支持自定义书名、作者、书脊色与阅读页码，内含横线好词好句摘抄流与整页随笔稿纸，支持自动保存与「☁️ 同步到 GitHub」。
+          </p>
+          <div class="card-tags">
+            <span class="tag">横线信纸</span>
+            <span class="tag">云端同步</span>
+          </div>
+          <div class="card-cta">
+            <span>点击新建手账</span>
+            <span>+</span>
+          </div>
+        </div>
+      `;
+      shelfGrid.insertBefore(addNowCard, placeholder);
+
+      function renderReadingNowCards(list) {
+        shelfGrid.querySelectorAll('.book-card[data-dynamic-reading="true"]').forEach((el) => el.remove());
         list.forEach((b) => {
           const card = document.createElement('a');
           card.className = 'book-card';
-          card.dataset.dynamicNow = 'true';
           card.href = `./正在看/index.html?book=${encodeURIComponent(b.id)}`;
           card.style.setProperty('--spine', b.color || '#1d6f72');
           card.dataset.category = '正在看';
+          card.dataset.dynamicReading = 'true';
           const excerptCount = Array.isArray(b.excerpts) ? b.excerpts.length : 0;
           const preview = (excerptCount > 0 && b.excerpts[0].quote)
             ? `“${b.excerpts[0].quote.slice(0, 56)}${b.excerpts[0].quote.length > 56 ? '…' : ''}”`
@@ -1073,7 +1099,7 @@
               <div class="card-tags">
                 <span class="tag pages">${excerptCount} 条摘抄</span>
                 <span class="tag">P.${b.curPage || 0} / ${b.totalPage || 300}</span>
-                <span class="tag">可打字保存</span>
+                <span class="tag">可云端同步</span>
               </div>
               <div class="card-cta">
                 <span>翻开横线摘抄本</span>
@@ -1085,35 +1111,7 @@
         });
       }
 
-      // 在「正在看」分类下展示「+ 新增在读书目」快捷卡
-      const addNowCard = document.createElement('a');
-      addNowCard.className = 'book-card placeholder';
-      addNowCard.href = './正在看/index.html?new=1';
-      addNowCard.dataset.readingAdd = 'true';
-      addNowCard.style.cursor = 'pointer';
-      addNowCard.innerHTML = `
-        <div class="card-body">
-          <div class="book-meta">
-            <span>NEW NOTEBOOK · 手账</span>
-            <span>+ 新建</span>
-          </div>
-          <h2 class="book-title">新增在读书目</h2>
-          <div class="book-author">随时开启一本新的横线摘抄本</div>
-          <p class="book-desc">
-            支持自定义书名、作者、书脊色与阅读页码，内含横线好词好句摘抄流与整页随笔稿纸，自动本地保存并支持导出 Markdown。
-          </p>
-          <div class="card-tags">
-            <span class="tag">横线信纸</span>
-            <span class="tag">Markdown 导出</span>
-          </div>
-          <div class="card-cta">
-            <span>点击新建手账</span>
-            <span>+</span>
-          </div>
-        </div>
-      `;
-      shelfGrid.insertBefore(addNowCard, placeholder);
-      mountReadingNowCards(readingNowBooks);
+      renderReadingNowCards(readingNowBooks);
 
       const pills = document.querySelectorAll('#filterPills .pill');
       const searchInput = document.getElementById('searchInput');
@@ -1143,7 +1141,6 @@
           if (show) visibleCount += 1;
         });
 
-        // 仅在无筛选条件时展示普通占位卡；在「正在看」分类时展示「+ 新增在读书目」卡
         if (placeholder) {
           const showPlaceholder = activeCategory === 'all' && !keyword;
           placeholder.classList.toggle('hidden', !showPlaceholder);
@@ -1153,6 +1150,22 @@
         resultCount.textContent = `共 ${visibleCount} 本`;
         emptyState.classList.toggle('visible', visibleCount === 0);
       }
+
+      // 静默拉取云端 正在看/data.json，确保换设备也能自动看到最新同步的在读书目
+      fetch(`./正在看/data.json?t=${Date.now()}`, { cache: 'no-store' })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((cloud) => {
+          if (!cloud || !Array.isArray(cloud.books) || cloud.books.length === 0) return;
+          const localTs = Number(localStorage.getItem(READING_NOW_TS_KEY) || '0');
+          const cloudTs = Number(cloud.updatedTs || '0');
+          if (!localStorage.getItem(READING_NOW_KEY) || cloudTs > localTs) {
+            localStorage.setItem(READING_NOW_KEY, JSON.stringify(cloud.books));
+            localStorage.setItem(READING_NOW_TS_KEY, String(cloudTs || Date.now()));
+            renderReadingNowCards(cloud.books);
+            applyFilter();
+          }
+        })
+        .catch(() => {});
 
       pills.forEach((pill) => {
         pill.addEventListener('click', () => {
@@ -1171,19 +1184,6 @@
       });
 
       applyFilter();
-
-      // 若为全新设备（本地尚无存档），自动从云端 data/reading-now.json 拉取最新在读书目
-      if (!hasLocalReadingNow) {
-        fetch(`./data/reading-now.json?t=${Date.now()}`)
-          .then((res) => (res.ok ? res.json() : null))
-          .then((remote) => {
-            if (Array.isArray(remote) && remote.length > 0) {
-              mountReadingNowCards(remote);
-              applyFilter();
-            }
-          })
-          .catch(() => {});
-      }
 
       // 待读书单勾选与本地记忆（localStorage）
       const STORAGE_KEY = 'lamy_reading_list_v1';
