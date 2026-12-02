@@ -1,5 +1,5 @@
 {
-  "updatedTs": 1733152000000,
+  "updatedTs": 1796225802124,
   "books": [
     {
       "id": "book-demo-1",
@@ -8,7 +8,7 @@
       "color": "#1d6f72",
       "curPage": 36,
       "totalPage": 360,
-      "updatedAt": "示例书目",
+      "updatedAt": "12/2 23:36",
       "excerpts": [
         {
           "id": "ex-1",
