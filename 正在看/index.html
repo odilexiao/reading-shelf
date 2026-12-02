@@ -662,10 +662,10 @@
         cloudModal.classList.remove('open');
       }
 
-      async function pushToGitHub(token) {
+      async function pushToGitHub(token, isRetry = false) {
         btnCloudSync.disabled = true;
         btnCloudSync.textContent = '☁️ 同步中...';
-        cloudStatusMsg.textContent = '正在连接 GitHub 仓库...';
+        cloudStatusMsg.textContent = isRetry ? '检测到云端版本更新，正在自动重试同步...' : '正在连接 GitHub 仓库...';
         try {
           const headers = {
             Accept: 'application/vnd.github+json',
@@ -673,9 +673,12 @@
             'Content-Type': 'application/json'
           };
 
-          // 1. 获取当前文件 sha（若已存在）
+          // 1. 强制绕过浏览器缓存，获取最新的文件 sha
           let sha;
-          const getRes = await fetch(GH_API_URL + '?ref=main', { headers });
+          const getRes = await fetch(`${GH_API_URL}?ref=main&_t=${Date.now()}`, {
+            headers,
+            cache: 'no-store'
+          });
           if (getRes.ok) {
             const meta = await getRes.json();
             sha = meta.sha;
@@ -696,8 +699,13 @@
           const putRes = await fetch(GH_API_URL, {
             method: 'PUT',
             headers,
-            body: JSON.stringify(body)
+            body: JSON.stringify(body),
+            cache: 'no-store'
           });
+
+          if (putRes.status === 409 && !isRetry) {
+            return await pushToGitHub(token, true);
+          }
 
           if (!putRes.ok) {
             const errJson = await putRes.json().catch(() => ({}));
