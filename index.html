@@ -1058,7 +1058,7 @@
           <h2 class="book-title">新增在读书目</h2>
           <div class="book-author">随时开启一本新的横线摘抄本</div>
           <p class="book-desc">
-            支持自定义书名、作者、书脊色与阅读页码，内含横线好词好句摘抄流与整页随笔稿纸，支持自动保存与「☁️ 同步到 GitHub」。
+            支持自定义书名、作者、书脊色与阅读页码，内含横线摘抄流与整页随笔稿纸，支持自动保存与「☁️ 同步到 GitHub」。
           </p>
           <div class="card-tags">
             <span class="tag">横线信纸</span>
@@ -1084,7 +1084,7 @@
           const excerptCount = Array.isArray(b.excerpts) ? b.excerpts.length : 0;
           const preview = (excerptCount > 0 && b.excerpts[0].quote)
             ? `“${b.excerpts[0].quote.slice(0, 56)}${b.excerpts[0].quote.length > 56 ? '…' : ''}”`
-            : '点击翻开横线手账本，随时记录好词好句与阅读随感。';
+            : '点击翻开横线手账本，随时记录读书摘抄与阅读随感。';
           card.dataset.keywords = `正在看 在读 手账 摘抄 ${b.title || ''} ${b.author || ''}`;
           card.innerHTML = `
             <div class="spine"></div>

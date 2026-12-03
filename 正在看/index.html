@@ -84,7 +84,7 @@
       <!-- 板块一：好词好句摘抄流（横线便签） -->
       <div class="ruled-sheet-card">
         <div class="sheet-toolbar">
-          <span class="sheet-label">■ 好词好句摘抄 · EXCERPTS</span>
+          <span class="sheet-label">■ 摘抄 · EXCERPTS</span>
           <span class="sheet-stats" id="excerptCountText">共 0 条摘抄</span>
         </div>
 
@@ -96,7 +96,7 @@
           <textarea
             class="composer-quote"
             id="inputQuote"
-            placeholder="在这里摘抄打动你的好词好句（可直接粘贴或手打，支持多行）..."
+            placeholder="在这里写下你的读书摘抄（可直接粘贴或手打，支持多行）..."
           ></textarea>
           <input
             class="composer-note"
@@ -621,7 +621,7 @@
           `- **阅读进度**：P.${book.curPage || 0} / ${book.totalPage || 300}`,
           `- **导出时间**：${new Date().toLocaleString('zh-CN')}`,
           '',
-          '## 好词好句摘抄',
+          '## 摘抄',
           ''
         ];
         if (book.excerpts.length === 0) {
