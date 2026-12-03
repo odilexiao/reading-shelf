@@ -358,8 +358,6 @@
           .replace(/"/g, '&quot;');
       }
 
-      let editingExcerptId = null;
-
       function renderExcerpts(book) {
         excerptCountText.textContent = `共 ${book.excerpts.length} 条摘抄`;
         if (book.excerpts.length === 0) {
@@ -370,66 +368,6 @@
         book.excerpts.forEach((ex) => {
           const div = document.createElement('article');
           div.className = 'excerpt-item';
-
-          if (editingExcerptId === ex.id) {
-            div.innerHTML = `
-              <div class="composer-meta" style="margin-bottom:8px;">
-                <input class="composer-input edit-page" type="text" placeholder="页码，如 P.42" style="width:120px;">
-                <input class="composer-input edit-tag" type="text" placeholder="标签，如 金句 / 批注" style="flex:1;min-width:140px;">
-              </div>
-              <textarea class="composer-quote edit-quote" placeholder="修改摘抄原文..."></textarea>
-              <textarea class="composer-note edit-comment" rows="2" style="resize:vertical;line-height:1.6;" placeholder="修改或补充你的感悟与联想（可选）..."></textarea>
-              <div class="composer-footer">
-                <span class="sheet-stats">Ctrl + Enter 快速保存</span>
-                <div style="display:flex;gap:8px;">
-                  <button class="btn edit-cancel" type="button">取消</button>
-                  <button class="btn primary edit-save" type="button">保存修改</button>
-                </div>
-              </div>
-            `;
-            const pageInput = div.querySelector('.edit-page');
-            const tagInput = div.querySelector('.edit-tag');
-            const quoteInput = div.querySelector('.edit-quote');
-            const commentInput = div.querySelector('.edit-comment');
-
-            pageInput.value = ex.page || '';
-            tagInput.value = ex.tag || '';
-            quoteInput.value = ex.quote || '';
-            commentInput.value = ex.comment || '';
-
-            const saveEdit = () => {
-              const newQuote = quoteInput.value.trim();
-              if (!newQuote) {
-                quoteInput.focus();
-                return;
-              }
-              ex.page = pageInput.value.trim();
-              ex.tag = tagInput.value.trim() || '摘抄';
-              ex.quote = newQuote;
-              ex.comment = commentInput.value.trim();
-              editingExcerptId = null;
-              persist();
-              renderExcerpts(book);
-              renderSidebar();
-            };
-
-            div.querySelector('.edit-save').addEventListener('click', saveEdit);
-            div.querySelector('.edit-cancel').addEventListener('click', () => {
-              editingExcerptId = null;
-              renderExcerpts(book);
-            });
-            [quoteInput, commentInput].forEach((el) => {
-              el.addEventListener('keydown', (e) => {
-                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-                  e.preventDefault();
-                  saveEdit();
-                }
-              });
-            });
-            excerptListEl.appendChild(div);
-            return;
-          }
-
           div.innerHTML = `
             <div class="excerpt-head">
               <div class="excerpt-tags">
@@ -447,8 +385,58 @@
             ${ex.comment ? `<div class="excerpt-comment">${escapeHtml(ex.comment)}</div>` : ''}
           `;
           div.querySelector('.edit').addEventListener('click', () => {
-            editingExcerptId = ex.id;
-            renderExcerpts(book);
+            div.innerHTML = `
+              <div class="excerpt-edit-box">
+                <div class="composer-meta">
+                  <input class="composer-input edit-page" type="text" placeholder="页码，如 P.42" style="width:120px;">
+                  <input class="composer-input edit-tag" type="text" placeholder="标签，如 金句 / 批注" style="flex:1;min-width:140px;">
+                </div>
+                <textarea class="composer-quote edit-quote" placeholder="摘抄原文..."></textarea>
+                <textarea class="excerpt-edit-comment edit-comment" placeholder="补充你的随感或批注（支持换行）..."></textarea>
+                <div class="composer-footer">
+                  <span class="sheet-stats">Ctrl + Enter 快速保存</span>
+                  <div style="display:flex;gap:8px;">
+                    <button class="btn edit-cancel" type="button">取消</button>
+                    <button class="btn primary edit-save" type="button">保存修改</button>
+                  </div>
+                </div>
+              </div>
+            `;
+            const elPage = div.querySelector('.edit-page');
+            const elTag = div.querySelector('.edit-tag');
+            const elQuote = div.querySelector('.edit-quote');
+            const elComment = div.querySelector('.edit-comment');
+            elPage.value = ex.page || '';
+            elTag.value = ex.tag || '';
+            elQuote.value = ex.quote || '';
+            elComment.value = ex.comment || '';
+
+            const saveEdit = () => {
+              const newQuote = elQuote.value.trim();
+              if (!newQuote) {
+                elQuote.focus();
+                return;
+              }
+              ex.page = elPage.value.trim();
+              ex.tag = elTag.value.trim() || '摘抄';
+              ex.quote = newQuote;
+              ex.comment = elComment.value.trim();
+              persist();
+              renderExcerpts(book);
+              renderSidebar();
+            };
+
+            div.querySelector('.edit-save').addEventListener('click', saveEdit);
+            div.querySelector('.edit-cancel').addEventListener('click', () => renderExcerpts(book));
+            [elQuote, elComment].forEach((ta) => {
+              ta.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                  e.preventDefault();
+                  saveEdit();
+                }
+              });
+            });
+            elComment.focus();
           });
           div.querySelector('.copy').addEventListener('click', () => {
             const text = `${ex.quote}${ex.page ? `（${ex.page}）` : ''}`;

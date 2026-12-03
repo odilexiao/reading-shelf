@@ -573,6 +573,32 @@ body {
   white-space: pre-wrap;
 }
 
+.excerpt-edit-box {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid var(--accent);
+  padding: 12px 14px;
+  margin-top: 4px;
+}
+
+.excerpt-edit-comment {
+  width: 100%;
+  min-height: 64px;
+  border: 1.5px solid var(--border-soft);
+  background: #ffffff;
+  padding: 8px 10px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink);
+  outline: none;
+  resize: vertical;
+  margin-bottom: 10px;
+}
+
+.excerpt-edit-comment:focus {
+  border-color: var(--accent);
+}
+
 .excerpt-ops {
   display: inline-flex;
   gap: 6px;
