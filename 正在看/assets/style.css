@@ -570,6 +570,7 @@ body {
   font-size: 13.5px;
   color: var(--ink-soft);
   line-height: 1.65;
+  white-space: pre-wrap;
 }
 
 .excerpt-ops {
