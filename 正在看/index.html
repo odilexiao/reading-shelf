@@ -368,34 +368,97 @@
         book.excerpts.forEach((ex) => {
           const div = document.createElement('article');
           div.className = 'excerpt-item';
-          div.innerHTML = `
-            <div class="excerpt-head">
-              <div class="excerpt-tags">
-                ${ex.page ? `<span class="excerpt-pill">${escapeHtml(ex.page)}</span>` : ''}
-                ${ex.tag ? `<span class="excerpt-pill">${escapeHtml(ex.tag)}</span>` : ''}
-                <span>${escapeHtml(ex.createdAt || '')}</span>
+
+          function renderViewMode() {
+            div.innerHTML = `
+              <div class="excerpt-head">
+                <div class="excerpt-tags">
+                  ${ex.page ? `<span class="excerpt-pill">${escapeHtml(ex.page)}</span>` : ''}
+                  ${ex.tag ? `<span class="excerpt-pill">${escapeHtml(ex.tag)}</span>` : ''}
+                  <span>${escapeHtml(ex.createdAt || '')}</span>
+                </div>
+                <div class="excerpt-ops">
+                  <button class="mini-btn edit" type="button">编辑</button>
+                  <button class="mini-btn copy" type="button">复制</button>
+                  <button class="mini-btn del" type="button">删除</button>
+                </div>
               </div>
-              <div class="excerpt-ops">
-                <button class="mini-btn copy" type="button">复制</button>
-                <button class="mini-btn del" type="button">删除</button>
+              <div class="excerpt-quote">${escapeHtml(ex.quote)}</div>
+              ${ex.comment ? `<div class="excerpt-comment">${escapeHtml(ex.comment)}</div>` : ''}
+            `;
+            div.querySelector('.edit').addEventListener('click', renderEditMode);
+            div.querySelector('.copy').addEventListener('click', () => {
+              const text = `${ex.quote}${ex.page ? `（${ex.page}）` : ''}`;
+              navigator.clipboard && navigator.clipboard.writeText(text);
+              const btn = div.querySelector('.copy');
+              btn.textContent = '已复制';
+              setTimeout(() => { btn.textContent = '复制'; }, 1000);
+            });
+            div.querySelector('.del').addEventListener('click', () => {
+              book.excerpts = book.excerpts.filter((item) => item.id !== ex.id);
+              persist();
+              renderExcerpts(book);
+              renderSidebar();
+            });
+          }
+
+          function renderEditMode() {
+            div.innerHTML = `
+              <div class="composer-meta">
+                <input class="composer-input edit-page" type="text" placeholder="页码，如 P.42" style="width:120px;">
+                <input class="composer-input edit-tag" type="text" placeholder="标签，如 金句 / 论证 / 疑问" style="flex:1;min-width:160px;">
               </div>
-            </div>
-            <div class="excerpt-quote">${escapeHtml(ex.quote)}</div>
-            ${ex.comment ? `<div class="excerpt-comment">${escapeHtml(ex.comment)}</div>` : ''}
-          `;
-          div.querySelector('.copy').addEventListener('click', () => {
-            const text = `${ex.quote}${ex.page ? `（${ex.page}）` : ''}`;
-            navigator.clipboard && navigator.clipboard.writeText(text);
-            const btn = div.querySelector('.copy');
-            btn.textContent = '已复制';
-            setTimeout(() => { btn.textContent = '复制'; }, 1000);
-          });
-          div.querySelector('.del').addEventListener('click', () => {
-            book.excerpts = book.excerpts.filter((item) => item.id !== ex.id);
-            persist();
-            renderExcerpts(book);
-            renderSidebar();
-          });
+              <textarea class="composer-quote edit-quote" placeholder="修改摘抄原文..."></textarea>
+              <input class="composer-note edit-comment" type="text" placeholder="补充或修改你的感悟（可选）...">
+              <div class="composer-footer">
+                <span class="sheet-stats">Ctrl + Enter 快速保存</span>
+                <div style="display:flex;gap:8px;">
+                  <button class="btn cancel-edit" type="button">取消</button>
+                  <button class="btn primary save-edit" type="button">保存修改</button>
+                </div>
+              </div>
+            `;
+            const ePage = div.querySelector('.edit-page');
+            const eTag = div.querySelector('.edit-tag');
+            const eQuote = div.querySelector('.edit-quote');
+            const eComment = div.querySelector('.edit-comment');
+            ePage.value = ex.page || '';
+            eTag.value = ex.tag || '';
+            eQuote.value = ex.quote || '';
+            eComment.value = ex.comment || '';
+
+            function saveChanges() {
+              const newQuote = eQuote.value.trim();
+              if (!newQuote) {
+                eQuote.focus();
+                return;
+              }
+              ex.page = ePage.value.trim();
+              ex.tag = eTag.value.trim() || '摘抄';
+              ex.quote = newQuote;
+              ex.comment = eComment.value.trim();
+              persist();
+              renderViewMode();
+            }
+
+            div.querySelector('.save-edit').addEventListener('click', saveChanges);
+            div.querySelector('.cancel-edit').addEventListener('click', renderViewMode);
+            eQuote.addEventListener('keydown', (e) => {
+              if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                e.preventDefault();
+                saveChanges();
+              }
+            });
+            eComment.addEventListener('keydown', (e) => {
+              if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                e.preventDefault();
+                saveChanges();
+              }
+            });
+            eQuote.focus();
+          }
+
+          renderViewMode();
           excerptListEl.appendChild(div);
         });
       }
