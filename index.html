@@ -847,7 +847,10 @@
           <span>■ 待读书单 · READING LIST</span>
           <span class="count-badge" id="todoProgress">已读 0 / 16</span>
         </div>
-        <button class="todo-filter-btn" id="todoHideDoneBtn" type="button">仅看未读</button>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="todo-filter-btn" id="todoSyncBtn" type="button">☁️ 同步勾选</button>
+          <button class="todo-filter-btn" id="todoHideDoneBtn" type="button">仅看未读</button>
+        </div>
       </div>
 
       <div class="todo-board" id="todoBoard">
@@ -1151,22 +1154,6 @@
         emptyState.classList.toggle('visible', visibleCount === 0);
       }
 
-      // 静默拉取云端 正在看/data.json，确保换设备也能自动看到最新同步的在读书目
-      fetch(`./正在看/data.json?t=${Date.now()}`, { cache: 'no-store' })
-        .then((res) => (res.ok ? res.json() : null))
-        .then((cloud) => {
-          if (!cloud || !Array.isArray(cloud.books) || cloud.books.length === 0) return;
-          const localTs = Number(localStorage.getItem(READING_NOW_TS_KEY) || '0');
-          const cloudTs = Number(cloud.updatedTs || '0');
-          if (!localStorage.getItem(READING_NOW_KEY) || cloudTs > localTs) {
-            localStorage.setItem(READING_NOW_KEY, JSON.stringify(cloud.books));
-            localStorage.setItem(READING_NOW_TS_KEY, String(cloudTs || Date.now()));
-            renderReadingNowCards(cloud.books);
-            applyFilter();
-          }
-        })
-        .catch(() => {});
-
       pills.forEach((pill) => {
         pill.addEventListener('click', () => {
           pills.forEach((p) => p.classList.remove('active'));
@@ -1185,12 +1172,17 @@
 
       applyFilter();
 
-      // 待读书单勾选与本地记忆（localStorage）
+      // 待读书单勾选、本地记忆与 GitHub 云端同步
       const STORAGE_KEY = 'lamy_reading_list_v1';
+      const LIST_TS_KEY = 'lamy_reading_list_ts_v1';
+      const GH_TOKEN_KEY = 'lamy_gh_token_v1';
+      const GH_API_URL = 'https://api.github.com/repos/odilexiao/reading-shelf/contents/%E6%AD%A3%E5%9C%A8%E7%9C%8B/data.json';
+
       const todoItems = Array.from(document.querySelectorAll('#todoBoard .todo-item'));
       const todoProgress = document.getElementById('todoProgress');
       const todoJumpCount = document.getElementById('todoJumpCount');
       const todoHideDoneBtn = document.getElementById('todoHideDoneBtn');
+      const todoSyncBtn = document.getElementById('todoSyncBtn');
       let hideDone = false;
 
       let saved = {};
@@ -1198,6 +1190,14 @@
         saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
       } catch (e) {
         saved = {};
+      }
+
+      function applySavedToCheckboxes() {
+        todoItems.forEach((item) => {
+          const id = item.dataset.id;
+          const cb = item.querySelector('input[type="checkbox"]');
+          cb.checked = Boolean(saved[id]);
+        });
       }
 
       function syncTodoUI() {
@@ -1226,6 +1226,7 @@
           saved[id] = cb.checked;
           try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+            localStorage.setItem(LIST_TS_KEY, String(Date.now()));
           } catch (e) {}
           syncTodoUI();
         });
@@ -1237,6 +1238,117 @@
         todoHideDoneBtn.textContent = hideDone ? '显示全部' : '仅看未读';
         syncTodoUI();
       });
+
+      function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = '';
+        bytes.forEach((b) => { bin += String.fromCharCode(b); });
+        return btoa(bin);
+      }
+
+      function base64ToUtf8(b64) {
+        const bin = atob(b64.replace(/\s/g, ''));
+        const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+        return new TextDecoder().decode(bytes);
+      }
+
+      async function pushReadingList(token, isRetry = false) {
+        todoSyncBtn.disabled = true;
+        todoSyncBtn.textContent = '☁️ 同步中...';
+        try {
+          const headers = {
+            Accept: 'application/vnd.github+json',
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          };
+          const getRes = await fetch(`${GH_API_URL}?ref=main&_t=${Date.now()}`, {
+            headers,
+            cache: 'no-store'
+          });
+          if (getRes.status === 401 || getRes.status === 403) {
+            throw new Error('令牌无效或缺少权限，请在「正在看」右上角 ⚙️ 更新 Token');
+          }
+          let sha;
+          let existing = { updatedTs: Date.now(), books: DEFAULT_READING_NOW };
+          if (getRes.ok) {
+            const meta = await getRes.json();
+            sha = meta.sha;
+            existing = JSON.parse(base64ToUtf8(meta.content));
+          }
+          const nowTs = Date.now();
+          existing.readingList = saved;
+          existing.readingListTs = nowTs;
+
+          const body = {
+            message: 'sync(reading-list): 同步待读书单勾选进度',
+            content: utf8ToBase64(JSON.stringify(existing, null, 2)),
+            branch: 'main'
+          };
+          if (sha) body.sha = sha;
+
+          const putRes = await fetch(GH_API_URL, {
+            method: 'PUT',
+            headers,
+            body: JSON.stringify(body),
+            cache: 'no-store'
+          });
+          if (putRes.status === 409 && !isRetry) {
+            return await pushReadingList(token, true);
+          }
+          if (!putRes.ok) {
+            const errJson = await putRes.json().catch(() => ({}));
+            throw new Error(errJson.message || `HTTP ${putRes.status}`);
+          }
+          try { localStorage.setItem(LIST_TS_KEY, String(nowTs)); } catch (e) {}
+          todoSyncBtn.textContent = '✓ 已同步';
+          setTimeout(() => { todoSyncBtn.textContent = '☁️ 同步勾选'; }, 1800);
+        } catch (err) {
+          alert('同步待读书单失败：' + err.message);
+          todoSyncBtn.textContent = '☁️ 同步勾选';
+        } finally {
+          todoSyncBtn.disabled = false;
+        }
+      }
+
+      todoSyncBtn.addEventListener('click', () => {
+        let token = '';
+        try { token = localStorage.getItem(GH_TOKEN_KEY) || ''; } catch (e) {}
+        if (!token) {
+          token = (window.prompt('请输入你的 GitHub Token（与「正在看」共用同一把令牌，仅存于本机浏览器）：') || '').trim();
+          if (!token) return;
+          try { localStorage.setItem(GH_TOKEN_KEY, token); } catch (e) {}
+        }
+        pushReadingList(token);
+      });
+
+      // 静默拉取云端 正在看/data.json，同步在读书目 + 待读书单勾选状态
+      fetch(`./正在看/data.json?t=${Date.now()}`, { cache: 'no-store' })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((cloud) => {
+          if (!cloud) return;
+          if (Array.isArray(cloud.books) && cloud.books.length > 0) {
+            const localTs = Number(localStorage.getItem(READING_NOW_TS_KEY) || '0');
+            const cloudTs = Number(cloud.updatedTs || '0');
+            if (!localStorage.getItem(READING_NOW_KEY) || cloudTs > localTs) {
+              localStorage.setItem(READING_NOW_KEY, JSON.stringify(cloud.books));
+              localStorage.setItem(READING_NOW_TS_KEY, String(cloudTs || Date.now()));
+              renderReadingNowCards(cloud.books);
+              applyFilter();
+            }
+          }
+          if (cloud.readingList && typeof cloud.readingList === 'object') {
+            const localListTs = Number(localStorage.getItem(LIST_TS_KEY) || '0');
+            const cloudListTs = Number(cloud.readingListTs || '0');
+            if (!localStorage.getItem(STORAGE_KEY) || cloudListTs > localListTs) {
+              saved = cloud.readingList;
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+              localStorage.setItem(LIST_TS_KEY, String(cloudListTs || Date.now()));
+              applySavedToCheckboxes();
+              syncTodoUI();
+            }
+          }
+        })
+        .catch(() => {});
 
       syncTodoUI();
     })();

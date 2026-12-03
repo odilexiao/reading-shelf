@@ -728,8 +728,9 @@
             'Content-Type': 'application/json'
           };
 
-          // 1. 强制绕过浏览器缓存，获取最新的文件 sha
+          // 1. 强制绕过浏览器缓存，获取最新的文件 sha 与既有字段（保留待读书单勾选记录）
           let sha;
+          let existingCloud = {};
           const getRes = await fetch(`${GH_API_URL}?ref=main&_t=${Date.now()}`, {
             headers,
             cache: 'no-store'
@@ -737,13 +738,14 @@
           if (getRes.ok) {
             const meta = await getRes.json();
             sha = meta.sha;
+            try { existingCloud = JSON.parse(base64ToUtf8(meta.content)); } catch (e) {}
           } else if (getRes.status === 401 || getRes.status === 403) {
             throw new Error('令牌无效或缺少 Contents 读写权限，请重新检查 Token。');
           }
 
-          // 2. 写入最新 JSON
+          // 2. 写入最新 JSON（保留待读书单勾选字段）
           const nowTs = Date.now();
-          const payloadObj = { updatedTs: nowTs, books };
+          const payloadObj = Object.assign({}, existingCloud, { updatedTs: nowTs, books });
           const body = {
             message: `sync(reading-now): 同步正在看手账摘抄 (${formatNow()})`,
             content: utf8ToBase64(JSON.stringify(payloadObj, null, 2)),
