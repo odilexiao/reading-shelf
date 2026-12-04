@@ -84,7 +84,26 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 32px;
+      margin-bottom: 14px;
+    }
+
+    .personal-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0 14px;
+      margin-bottom: 24px;
+      border-top: 1px dashed var(--border-soft);
+      border-bottom: 1px dashed var(--border-soft);
+    }
+
+    .personal-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-right: 4px;
     }
 
     .filter-pills {
@@ -523,10 +542,9 @@
       </p>
     </header>
 
-    <section class="toolbar" aria-label="筛选与检索">
+    <section class="toolbar" aria-label="学科分类与检索">
       <div class="filter-pills" id="filterPills">
         <button class="pill active" type="button" data-category="all">全部</button>
-        <button class="pill" type="button" data-category="正在看">正在看</button>
         <button class="pill" type="button" data-category="伦理学">伦理学</button>
         <button class="pill" type="button" data-category="政治学">政治学</button>
         <button class="pill" type="button" data-category="经济学">经济学</button>
@@ -543,6 +561,13 @@
         >
         <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索">×</button>
       </div>
+    </section>
+
+    <section class="personal-bar" aria-label="个人阅读状态">
+      <span class="personal-label">个人进度 ·</span>
+      <button class="pill" type="button" data-category="正在看" id="readingNowPill">
+        ✎ 正在看 <span id="readingNowCount">1</span>
+      </button>
       <a class="todo-jump" href="#readingList" id="todoJumpBtn">
         <span>[ ] 待读书单</span>
         <span id="todoJumpCount">0/16</span>
@@ -1172,6 +1197,8 @@
       shelfGrid.insertBefore(addNowCard, placeholder);
 
       function renderReadingNowCards(list) {
+        const countEl = document.getElementById('readingNowCount');
+        if (countEl) countEl.textContent = String(list.length);
         shelfGrid.querySelectorAll('.book-card[data-dynamic-reading="true"]').forEach((el) => el.remove());
         list.forEach((b) => {
           const card = document.createElement('a');
@@ -1212,7 +1239,7 @@
 
       renderReadingNowCards(readingNowBooks);
 
-      const pills = document.querySelectorAll('#filterPills .pill');
+      const pills = document.querySelectorAll('.pill[data-category]');
       const searchInput = document.getElementById('searchInput');
       const searchClear = document.getElementById('searchClear');
       const resultCount = document.getElementById('resultCount');
@@ -1232,7 +1259,10 @@
             card.textContent + ' ' + (card.dataset.keywords || '')
           ).toLowerCase();
 
-          const matchCategory = activeCategory === 'all' || category === activeCategory;
+          // 首页默认「全部」仅展示已上架精读书站，不混入「正在看」手账卡片
+          const matchCategory = activeCategory === 'all'
+            ? category !== '正在看'
+            : category === activeCategory;
           const matchKeyword = !keyword || searchable.includes(keyword);
           const show = matchCategory && matchKeyword;
 
